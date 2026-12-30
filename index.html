@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porównywarka SUV-ów i Kombi CC/XC – Polska, 30.12.2026</title>
+<meta name="description" content="21 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
+<meta name="theme-color" content="#eef0ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5551'/%3E%3Cpath d='M5 20v-4l5-1 4-5h9l4 6v4z' fill='%23fff'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+  try { if (localStorage.getItem('suv-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #eef0ee; --panel: #ffffff; --sunk: #e3e7e4; --line: #cfd5d1;
+    --ink: #141b1a; --muted: #55605d; --accent: #0f5551; --on-accent: #ffffff;
+    --accent-soft: #d8e9e5; --deal: #95430a; --deal-soft: #fbe9d7;
+  }
+  .dark {
+    color-scheme: dark;
+    --paper: #0f1514; --panel: #18201f; --sunk: #232d2b; --line: #35413e;
+    --ink: #e9efed; --muted: #a0adaa; --accent: #6fd0c4; --on-accent: #0a1f1d;
+    --accent-soft: #1c3b38; --deal: #f4b36c; --deal-soft: #3a2816;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body { background: var(--paper); color: var(--ink); font-family: Archivo, system-ui, sans-serif; transition: background-color .25s, color .25s; }
+  .wide { font-stretch: 118%; }
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button, select, summary, label { cursor: pointer; }
+  dialog { color: var(--ink); }
+  dialog::backdrop { background: rgb(5 12 11 / .6); }
+  dialog[open] { animation: rise .24s ease-out; }
+  .card-in { animation: rise .3s ease-out both; }
+  .bar { transition: width .45s ease-out; }
+  .noscroll { overflow: hidden; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .2s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<style type="text/tailwindcss">
+  @custom-variant dark (&:where(.dark, .dark *));
+  @theme inline {
+    --font-sans: Archivo, system-ui, sans-serif;
+    --color-paper: var(--paper); --color-panel: var(--panel); --color-sunk: var(--sunk); --color-line: var(--line);
+    --color-ink: var(--ink); --color-muted: var(--muted); --color-accent: var(--accent); --color-onaccent: var(--on-accent);
+    --color-asoft: var(--accent-soft); --color-deal: var(--deal); --color-dsoft: var(--deal-soft);
+  }
+  @layer components {
+    .btn, .btn-main, .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 min-h-11 text-sm font-semibold transition-colors text-center; }
+    .btn-main { @apply bg-accent text-onaccent hover:opacity-90; }
+    .btn-line { @apply border border-line bg-panel hover:border-accent hover:text-accent; }
+    .chip { @apply inline-flex items-center rounded-lg border border-line bg-panel px-3.5 min-h-11 text-sm font-medium whitespace-nowrap transition-colors hover:border-accent; }
+    .chip[aria-pressed="true"], .chip:has(input:checked) { @apply border-accent bg-accent text-onaccent; }
+    .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .field { @apply w-full rounded-lg border border-line bg-panel px-3 min-h-11 text-base sm:text-sm; }
+  }
+</style>
+</head>
+<body class="min-h-screen antialiased pb-28">
+
+<header class="mx-auto max-w-7xl px-4 sm:px-6 pt-6 sm:pt-10">
+  <div class="flex items-start justify-between gap-4">
+    <p class="inline-flex items-center rounded-md bg-asoft text-accent px-3 py-1.5 text-sm font-semibold">Aktualizacja cen OtoMoto: 30.12.2026</p>
+    <button id="theme" type="button" class="btn-line shrink-0" aria-pressed="false">Tryb ciemny</button>
+  </div>
+  <h1 class="wide mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-4xl">Porównywarka <span class="whitespace-nowrap">SUV-ów</span> i Kombi CC/XC</h1>
+  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">21 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Sylwetki na kartach są schematyczne i narysowane w jednej skali.</p>
+</header>
+
+<main class="mx-auto max-w-7xl px-4 sm:px-6">
+
+  <details id="deals" open class="mt-8 rounded-2xl bg-dsoft">
+    <summary class="flex items-center justify-between gap-4 px-5 py-4 list-none rounded-2xl">
+      <h2 class="wide text-xl font-bold">Hity wyprzedaży rocznika 2026</h2>
+      <svg class="chev size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+    </summary>
+    <div id="dealList" class="grid gap-3 px-5 pb-5 sm:grid-cols-2 xl:grid-cols-4"></div>
+  </details>
+
+  <section class="mt-6 rounded-2xl border border-line bg-panel p-5 sm:p-7 grid gap-8 lg:grid-cols-[1.1fr_1fr]" aria-labelledby="wizH">
+    <form id="wizard">
+      <h2 id="wizH" class="wide text-xl font-bold">Dobierz idealne auto dla mnie</h2>
+      <fieldset class="mt-5">
+        <legend class="text-sm font-semibold mb-2">Jaki masz budżet?</legend>
+        <div class="flex flex-wrap gap-2" id="wizBudget"></div>
+      </fieldset>
+      <fieldset class="mt-5">
+        <legend class="text-sm font-semibold mb-2">Co jest najważniejsze? <span class="font-normal text-muted">(wybierz 1 lub 2)</span></legend>
+        <div class="flex flex-wrap gap-2" id="wizPrio"></div>
+      </fieldset>
+      <fieldset class="mt-5">
+        <legend class="text-sm font-semibold mb-2">Jakie nadwozie wolisz?</legend>
+        <div class="flex flex-wrap gap-2" id="wizBody"></div>
+      </fieldset>
+    </form>
+    <div>
+      <h3 class="text-sm font-semibold">Najlepsze dopasowania</h3>
+      <ol id="wizOut" class="mt-3 grid gap-3" aria-live="polite"></ol>
+      <button type="button" id="wizApply" class="btn-line mt-4 w-full sm:w-auto"></button>
+    </div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="listH">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="listH" class="wide text-2xl font-bold">Wszystkie modele</h2>
+      <p id="count" class="text-sm text-muted num" role="status"></p>
+    </div>
+    <div class="mt-4 grid gap-3 md:grid-cols-[2fr_1fr_1.2fr_auto]">
+      <label class="block"><span class="sr-only">Szukaj</span>
+        <input id="q" type="search" class="field" placeholder="Szukaj: nazwa, silnik, opis" autocomplete="off"></label>
+      <label class="block"><span class="sr-only">Rodzaj napędu</span>
+        <select id="drive" class="field">
+          <option value="all">Napęd: wszystkie</option><option value="benzyna">Benzyna / MHEV</option><option value="diesel">Diesel</option><option value="hev">Hybryda HEV</option><option value="phev">Plug-in PHEV</option>
+        </select></label>
+      <label class="block"><span class="sr-only">Sortowanie</span>
+        <select id="sort" class="field">
+          <option value="overall">Najwyższa ocena ogólna</option><option value="reliability">Niezawodność</option><option value="priceAsc">Cena rosnąco</option><option value="priceDesc">Cena malejąco</option><option value="length">Długość (od najdłuższych)</option><option value="boot">Bagażnik (od największych)</option>
+        </select></label>
+      <div class="flex gap-2" role="group" aria-label="Widok listy">
+        <button type="button" class="chip flex-1 justify-center" data-view="cards">Karty</button>
+        <button type="button" class="chip flex-1 justify-center" data-view="table">Tabela zbiorcza</button>
+      </div>
+    </div>
+    <div id="cats" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Kategoria"></div>
+    <div id="budgetChip" class="mt-3" hidden></div>
+    <div id="list" class="mt-5"></div>
+  </section>
+</main>
+
+<footer class="mx-auto max-w-7xl px-4 sm:px-6 mt-14 text-sm text-muted">
+  <div class="border-t border-line pt-6 grid gap-3 max-w-3xl">
+    <p>Ceny to widełki ofertowe, a nie transakcyjne. Pozycje oznaczone „szacunek” nie mają pełnego pokrycia w ofertach. Rabaty bywają uzależnione od finansowania lub zakupu na firmę.</p>
+    <p>Dane techniczne są orientacyjne i dotyczą najczęściej polecanej wersji. Przed zakupem sprawdź je w cenniku producenta. Oceny w skali 1–10 są redakcyjne, a ocena ogólna to średnia pięciu ocen cząstkowych.</p>
+  </div>
+</footer>
+
+<div id="tray" hidden class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-panel shadow-[0_-8px_30px_rgb(0_0_0/.12)]">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2">
+    <div id="trayItems" class="flex flex-1 flex-wrap gap-2 min-w-0"></div>
+    <div class="flex gap-2 w-full sm:w-auto">
+      <button type="button" class="btn-line" data-act="clear">Wyczyść</button>
+      <button type="button" class="btn-main flex-1" data-act="openCompare" id="trayBtn"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" class="pointer-events-none fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-lg bg-ink text-paper px-4 py-3 text-sm font-medium opacity-0 transition-opacity w-max max-w-[90vw]"></div>
+
+<dialog id="details" aria-labelledby="dTitle" class="m-auto w-[min(60rem,100vw-1.5rem)] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl bg-panel p-0"></dialog>
+<dialog id="compare" aria-labelledby="cTitle" class="m-auto w-[min(72rem,100vw-1.5rem)] max-h-[92dvh] overflow-hidden rounded-2xl bg-panel p-0"></dialog>
+
+<script>
+'use strict';
+
+/* ---------- Adresy ---------- */
+const OTO = 'https://www.otomoto.pl/osobowe/';
+const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q).replace(/%20/g, '+');
+
+/* ---------- Baza danych ----------
+   Wymiary w mm, bagażnik w l, fuel = typowe spalanie mieszane polecanej wersji (l/100 km).
+   ratings: komfort, prowadzenie, niezawodność, przestrzeń, teren/uniwersalność (1–10).
+   highway / city: przydatność w trasie i niski koszt w mieście – używane przez kreator. */
+const VEHICLES = [
+  {
+    id: 'terramar', name: 'Cupra Terramar', gen: 'I generacja, od 2024', category: 'compact', body: 'suv', boxy: false,
+    priceMin: 144900, priceMax: 204900, condition: 'Demo i nowy 2026', estimated: false,
+    length: 4519, wheelbase: 2681, height: 1584, boot: 508, bootText: '508 l (przesuwana kanapa; PHEV mniej)', clearance: 180, clearanceText: 'ok. 180 mm',
+    seats: '5', power: 265, accel: 5.9, fuel: 8.4, fuelText: '6,0–6,5 l (1.5 eTSI), ok. 8,4 l (VZ 265 KM)',
+    engines: ['1.5 eTSI MHEV 150 KM', '2.0 TSI 4Drive 204 KM', '2.0 TSI VZ 4Drive 265 KM', '1.5 e-Hybrid PHEV 204 / 272 KM'],
+    drives: ['benzyna', 'phev'], drivetrain: 'Przedni lub 4Drive', gearbox: 'DSG 7 (PHEV: DSG 6)',
+    ratings: { comfort: 7, handling: 9, reliability: 7, space: 7, offroad: 6 }, highway: 7, city: 6,
+    desc: 'Najbardziej kierowniczy z kompaktowych SUV-ów, techniczny kuzyn Tiguana i Audi Q3.',
+    pros: ['Precyzyjny układ kierowniczy i sztywne nadwozie', 'Wersja VZ 265 KM w cenie słabszych rywali', 'Przesuwana tylna kanapa', 'Wyraziste, dobrze wykończone wnętrze'],
+    cons: ['Sztywne zawieszenie na dużych felgach', 'Obsługa klimatyzacji z ekranu', 'VZ zużywa wyraźnie więcej paliwa'],
+    recEngine: '2.0 TSI VZ 4Drive 265 KM', recTrim: 'VZ z adaptacyjnym zawieszeniem DCC',
+    note: 'Auta demo 1.5 eTSI zaczynają się od 144 900 zł. Topowy VZ 265 KM jest dostępny od 202 900 zł, czyli z rabatem ok. 45 tys. zł.',
+    deal: { version: 'VZ 2.0 TSI 265 KM 4Drive', price: 202900, prefix: 'od ', save: 'rabat ok. 45 tys. zł' },
+    links: { official: 'https://www.cupraofficial.pl/modele-cupra', otomoto: OTO + 'cupra/terramar', youtube: YT('Cupra Terramar recenzja test PL') }
+  },
+  {
+    id: 'tiguan', name: 'VW Tiguan', gen: 'III generacja, od 2024', category: 'compact', body: 'suv', boxy: false,
+    priceMin: 119900, priceMax: 215000, condition: 'Nowy 2026', estimated: true,
+    length: 4539, wheelbase: 2676, height: 1660, boot: 652, bootText: '652–1650 l', clearance: 190, clearanceText: 'ok. 190 mm',
+    seats: '5', power: 150, accel: 9.1, fuel: 6.2, fuelText: '6,0–6,4 l (1.5 eTSI), 5,3–6,0 l (TDI), 7,5–8,2 l (TSI 4Motion)',
+    engines: ['1.5 eTSI MHEV 130 / 150 KM', '2.0 TSI 4Motion 204 / 265 KM', '2.0 TDI 150 KM', '2.0 TDI 4Motion 193 KM', '1.5 eHybrid PHEV 204 / 272 KM'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Przedni lub 4Motion', gearbox: 'DSG 7 (PHEV: DSG 6)',
+    ratings: { comfort: 8, handling: 8, reliability: 7, space: 8, offroad: 7 }, highway: 8, city: 7,
+    desc: 'Najbardziej wszechstronny kompakt w zestawieniu, z dużym bagażnikiem i pełną gamą silników.',
+    pros: ['Bagażnik 652 l przy długości 4,54 m', 'Szeroki wybór napędów, także diesel 4x4', 'Opcjonalne zawieszenie DCC Pro', 'Łatwa odsprzedaż'],
+    cons: ['Dużo funkcji ukrytych w ekranie dotykowym', 'Bogate wersje szybko drożeją', '1.5 eTSI tylko z napędem na przód'],
+    recEngine: '2.0 TDI 150 KM w trasę, 1.5 eTSI 150 KM na co dzień', recTrim: 'Life Plus lub Elegance',
+    note: 'Oferty 1.5 eTSI zaczynają się od 119 900 zł za Trend, a R-Line Plus kosztuje ok. 189 tys. zł. Górna granica dla wersji 4Motion to szacunek.',
+    links: { official: 'https://www.volkswagen.pl/pl/modele/tiguan.html', otomoto: OTO + 'volkswagen/tiguan/od-2024', youtube: YT('Volkswagen Tiguan 2024 recenzja test PL') }
+  },
+  {
+    id: 'kuga', name: 'Ford Kuga 2.5 FHEV', gen: 'III generacja po liftingu', category: 'compact', body: 'suv', boxy: false,
+    priceMin: 148400, priceMax: 186500, condition: 'Nowy 2026', estimated: false,
+    length: 4604, wheelbase: 2711, height: 1681, boot: 412, bootText: 'ok. 412 l (więcej po przesunięciu kanapy)', clearance: 185, clearanceText: 'ok. 185 mm',
+    seats: '5', power: 180, accel: 9.1, fuel: 5.4, fuelText: '5,3–5,8 l, w mieście często ok. 5 l',
+    engines: ['2.5 FHEV 180–190 KM (FWD)', '2.5 FHEV 180–190 KM (AWD)', '2.5 PHEV 243 KM'],
+    drives: ['hev', 'phev'], drivetrain: 'Przedni lub AWD', gearbox: 'e-CVT',
+    ratings: { comfort: 7, handling: 8, reliability: 8, space: 7, offroad: 6 }, highway: 6, city: 10,
+    desc: 'Klasyczna hybryda z przekładnią e-CVT o układzie znanym z Toyoty. Najniższe spalanie w zestawieniu.',
+    pros: ['Najniższe zużycie paliwa, zwłaszcza w mieście', 'Prosty wolnossący silnik i trwała przekładnia e-CVT', 'Lekkie, zwinne prowadzenie', 'Bez ładowania z gniazdka'],
+    cons: ['Bagażnik mniejszy niż u rywali', 'Silnik hałasuje przy mocnym przyspieszaniu', 'Przeciętne materiały w kabinie'],
+    recEngine: '2.5 FHEV, FWD do miasta lub AWD w góry', recTrim: 'ST-Line X lub Active X',
+    note: 'Titanium FWD jest od ok. 148 400 zł, ST-Line X zwykle za 168–173 tys. zł, a Active X AWD za ok. 186 500 zł.',
+    links: { official: 'https://www.ford.pl/', otomoto: OTO + 'ford/kuga/od-2024', youtube: YT('Ford Kuga 2.5 FHEV recenzja test PL') }
+  },
+  {
+    id: 'glb', name: 'Mercedes GLB', gen: 'X247, 2019–2025', category: 'compact', body: 'suv', boxy: true,
+    priceMin: 119900, priceMax: 224500, condition: 'Używany i nowy', estimated: false,
+    length: 4634, wheelbase: 2829, height: 1659, boot: 570, bootText: '570–1805 l (5 miejsc)', clearance: 200, clearanceText: 'ok. 200 mm',
+    seats: '5 lub 7', power: 190, accel: 7.6, fuel: 6.0, fuelText: '5,6–6,2 l (220d), 7,5–8,2 l (benzyna)',
+    engines: ['GLB 200 1.3 163 KM', 'GLB 220 / 250 4MATIC 2.0 190 / 224 KM', 'GLB 200d 150 KM', 'GLB 220d 4MATIC 190 KM', 'AMG GLB 35 306 KM'],
+    drives: ['benzyna', 'diesel'], drivetrain: 'Przedni lub 4MATIC', gearbox: 'DCT 7 / 8',
+    ratings: { comfort: 7, handling: 7, reliability: 7, space: 9, offroad: 7 }, highway: 7, city: 7,
+    desc: 'Pudełkowate nadwozie daje ponadprzeciętną przestrzeń, a trzeci rząd jest dostępny już w tej klasie.',
+    pros: ['Bardzo dużo miejsca nad głową', 'Opcja 7 miejsc przy długości 4,63 m', 'Oszczędny i elastyczny diesel 220d', 'Dobra widoczność'],
+    cons: ['Trzeci rząd tylko dla dzieci', 'Szum powietrza przy prędkościach autostradowych', 'Drogie dodatki i serwis'],
+    recEngine: '220d 4MATIC 190 KM lub 220 4MATIC', recTrim: 'Progressive lub AMG Line z pakietem kamer',
+    note: 'Egzemplarze z 2020 r. kosztują zwykle 100–140 tys. zł, prawie nowe z 2025 r. od ok. 185 tys. zł. Od 224,5 tys. zł zaczyna się nowa generacja.',
+    links: { official: 'https://www.mercedes-benz.pl/passengercars/models/suv/glb/overview.html', otomoto: OTO + 'mercedes-benz/glb-klasa', youtube: YT('Mercedes GLB recenzja test PL') }
+  },
+  {
+    id: 'xc60', name: 'Volvo XC60', gen: 'II generacja, lifting 2025', category: 'mid', body: 'suv', boxy: false,
+    priceMin: 253500, priceMax: 339400, condition: 'Nowy 2026', estimated: false,
+    length: 4708, wheelbase: 2865, height: 1658, boot: 483, bootText: '483 l (T8: 468 l)', clearance: 210, clearanceText: 'ok. 210 mm',
+    seats: '5', power: 250, accel: 6.9, fuel: 7.8, fuelText: '7,5–8,2 l (B5), T8 po rozładowaniu ok. 8 l',
+    engines: ['B5 AWD MHEV 250 KM', 'T6 AWD PHEV 350 KM', 'T8 AWD PHEV 455 KM'],
+    drives: ['benzyna', 'phev'], drivetrain: 'AWD', gearbox: 'Automat 8',
+    ratings: { comfort: 9, handling: 7, reliability: 8, space: 7, offroad: 7 }, highway: 9, city: 6,
+    desc: 'Dopracowany, spokojny SUV klasy premium z jednymi z najlepszych foteli na rynku.',
+    pros: ['Znakomite fotele i wyciszenie', 'Wysoki poziom bezpieczeństwa', 'Dojrzała, sprawdzona konstrukcja', 'Bardzo duży rabat na Ultra Black Edition'],
+    cons: ['Bagażnik poniżej średniej klasy', 'Brak diesla w nowych autach', 'Obsługa niemal wyłącznie z ekranu'],
+    recEngine: 'B5 AWD 250 KM', recTrim: 'Ultra Black Edition',
+    note: 'B5 AWD Ultra Black Edition kosztuje 253 900 zł po rabacie 67 tys. zł. Hybryda T8 Ultra Dark to wydatek 339 400 zł.',
+    deal: { version: 'B5 AWD Ultra Black Edition', price: 253900, prefix: '', save: 'rabat 67 tys. zł' },
+    links: { official: 'https://www.volvocars.com/pl/', otomoto: OTO + 'volvo/xc-60/od-2025', youtube: YT('Volvo XC60 recenzja test PL') }
+  },
+  {
+    id: 'x3', name: 'BMW X3', gen: 'G01 LCI, 2022–2024', category: 'mid', body: 'suv', boxy: false,
+    priceMin: 179900, priceMax: 199000, condition: 'Używany', estimated: false, priceOpen: true,
+    length: 4708, wheelbase: 2864, height: 1676, boot: 550, bootText: '550–1600 l', clearance: 204, clearanceText: '204 mm',
+    seats: '5', power: 245, accel: 6.6, fuel: 7.9, fuelText: '7,6–8,5 l (30i), 5,9–6,5 l (20d)',
+    engines: ['xDrive20i 184 KM', 'xDrive30i B48 245 KM', 'xDrive20d B47 190 KM', 'xDrive30d B57 286 KM', 'xDrive30e PHEV 292 KM'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'xDrive', gearbox: 'ZF 8HP',
+    ratings: { comfort: 8, handling: 9, reliability: 8, space: 8, offroad: 7 }, highway: 9, city: 6,
+    desc: 'Wzorzec prowadzenia w klasie średniej, z trwałymi silnikami B48 i B47 oraz przekładnią ZF 8HP.',
+    pros: ['Najlepsze prowadzenie w klasie', 'Trwały zestaw B48/B47 i ZF 8HP', 'Fizyczne przyciski i pokrętło iDrive', 'Równe, pojemne 550 l bagażnika'],
+    cons: ['Serwis i części w cenach premium', 'Sztywny na oponach run-flat', 'Dużo aut z importu o niejasnej historii'],
+    recEngine: 'xDrive30i (B48) lub xDrive20d (B47)', recTrim: 'M Sport z adaptacyjnym zawieszeniem',
+    note: 'Zadbane auta z lat 2022–2024 kosztują 179 900 – 199 000 zł i więcej. Warto wybrać polski salon z historią w ASO.',
+    links: { official: 'https://www.bmw.pl/', otomoto: OTO + 'bmw/x3/od-2022?search%5Bfilter_float_year%3Ato%5D=2024', youtube: YT('BMW X3 G01 LCI recenzja test PL') }
+  },
+  {
+    id: 'q5', name: 'Audi Q5', gen: 'FY po liftingu, 2021–2024', category: 'mid', body: 'suv', boxy: false,
+    priceMin: 130000, priceMax: 178000, condition: 'Używany', estimated: false,
+    length: 4682, wheelbase: 2819, height: 1662, boot: 520, bootText: '520–1520 l', clearance: 200, clearanceText: 'ok. 200 mm, więcej z pneumatyką',
+    seats: '5', power: 265, accel: 6.1, fuel: 8.0, fuelText: '7,8–8,6 l (45 TFSI), 6,0–6,6 l (40 TDI)',
+    engines: ['40 TDI quattro 204 KM', '45 TFSI quattro 265 KM', '50 TDI quattro 286 KM', '50 / 55 TFSI e PHEV 299 / 367 KM'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'quattro', gearbox: 'S tronic 7 (50 TDI: Tiptronic 8)',
+    ratings: { comfort: 9, handling: 8, reliability: 7, space: 7, offroad: 7 }, highway: 9, city: 6,
+    desc: 'Cichy i solidnie wykonany SUV, który najwięcej zyskuje z opcjonalnym zawieszeniem pneumatycznym.',
+    pros: ['Znakomity komfort z pneumatyką', 'Wysoka jakość wykonania', 'Dobre wyciszenie w trasie', 'Atrakcyjne ceny aut 2–3-letnich'],
+    cons: ['Bez pneumatyki traci główny atut', 'S tronic wymaga regularnej wymiany oleju', 'Na rynku dużo aut po szkodach z USA'],
+    recEngine: '40 TDI quattro w trasę, 45 TFSI dla dynamiki', recTrim: 'S line z zawieszeniem pneumatycznym i Matrix LED',
+    note: 'Roczniki 2022–2023 kosztują zwykle 130–178 tys. zł. Szukaj w opisie zawieszenia pneumatycznego, bo to kluczowa opcja.',
+    links: { official: 'https://www.audi.pl/pl/', otomoto: OTO + 'audi/q5/od-2021?search%5Bfilter_float_year%3Ato%5D=2024', youtube: YT('Audi Q5 FY lift recenzja test PL') }
+  },
+  {
+    id: 'cx60', name: 'Mazda CX-60', gen: '3.3 e-Skyactiv D AWD', category: 'mid', body: 'suv', boxy: false,
+    priceMin: 197900, priceMax: 234900, condition: 'Używany 2025', estimated: false,
+    length: 4745, wheelbase: 2870, height: 1680, boot: 570, bootText: '570–1726 l', clearance: 175, clearanceText: 'ok. 175 mm',
+    seats: '5', power: 254, accel: 7.4, fuel: 5.9, fuelText: '5,4 l WLTP, realnie 5,5–6,5 l',
+    engines: ['3.3 e-Skyactiv D MHEV 200 KM (RWD)', '3.3 e-Skyactiv D MHEV 254 KM (AWD)', '2.5 e-Skyactiv PHEV 327 KM'],
+    drives: ['diesel', 'phev'], drivetrain: 'AWD z priorytetem tylnej osi', gearbox: 'Automat 8 ze sprzęgłem wielopłytkowym',
+    ratings: { comfort: 7, handling: 8, reliability: 7, space: 8, offroad: 7 }, highway: 9, city: 6,
+    desc: 'Rzędowa szóstka diesla, napęd z priorytetem tylnej osi i zużycie paliwa na poziomie dwulitrówki.',
+    pros: ['Sześć cylindrów i 550 Nm', 'Bardzo niskie spalanie jak na moc', 'Szlachetne wnętrze i fizyczne przyciski', 'Uciąg do 2500 kg'],
+    cons: ['Wczesne auta miały twarde zawieszenie i szarpiącą skrzynię', 'Diesel słyszalny na zimno', 'Mniej warsztatów niż dla marek niemieckich'],
+    recEngine: '3.3 e-Skyactiv D 254 KM AWD', recTrim: 'Homura lub Homura Plus, rocznik 2025',
+    note: 'Roczniki 2025 (197 900 – 234 900 zł) mają poprawione zawieszenie i oprogramowanie skrzyni. Przy starszych sprawdź, czy wykonano akcje serwisowe.',
+    links: { official: 'https://www.mazda.pl/modele/mazda-cx-60/', otomoto: OTO + 'mazda/cx-60?search%5Bfilter_enum_fuel_type%5D=diesel', youtube: YT('Mazda CX-60 3.3 diesel recenzja test PL') }
+  },
+  {
+    id: 'nx', name: 'Lexus NX 350h AWD', gen: 'II generacja, od 2021', category: 'mid', body: 'suv', boxy: false,
+    priceMin: 219900, priceMax: 249900, condition: 'Nowy / zarejestrowany 2025', estimated: true,
+    length: 4660, wheelbase: 2690, height: 1660, boot: 545, bootText: '545 l', clearance: 195, clearanceText: 'ok. 195 mm',
+    seats: '5', power: 244, accel: 7.7, fuel: 6.2, fuelText: '5,9–6,5 l, w mieście ok. 5,5 l',
+    engines: ['2.5 HEV 350h 244 KM', '2.5 PHEV 450h+ 309 KM'],
+    drives: ['hev', 'phev'], drivetrain: 'AWD (E-Four)', gearbox: 'e-CVT',
+    ratings: { comfort: 8, handling: 7, reliability: 10, space: 7, offroad: 6 }, highway: 7, city: 9,
+    desc: 'Najbezpieczniejszy wybór pod względem trwałości: wolnossące 2.5, przekładnia e-CVT i dopracowana hybryda.',
+    pros: ['Bezkonkurencyjna niezawodność', 'Niskie spalanie w mieście', 'Znakomita jakość montażu', 'Wysoka wartość przy odsprzedaży'],
+    cons: ['e-CVT podnosi obroty przy mocnym gazie', 'Mniej miejsca z tyłu niż u rywali', 'Ograniczone rabaty'],
+    recEngine: '350h AWD 244 KM', recTrim: 'Prestige AWD',
+    note: 'Zarejestrowane auta z 2025 r. w wersji Prestige AWD są dostępne od 219 900 zł. Górna granica widełek to szacunek.',
+    links: { official: 'https://www.lexus-polska.pl/new-cars/nx', otomoto: OTO + 'lexus/nx?search%5Bfilter_float_year%3Afrom%5D=2022&search%5Bfilter_enum_fuel_type%5D=hybrid', youtube: YT('Lexus NX 350h recenzja test PL') }
+  },
+  {
+    id: 'outlander', name: 'Mitsubishi Outlander PHEV', gen: 'IV generacja', category: 'mid', body: 'suv', boxy: true,
+    priceMin: 209900, priceMax: 235000, condition: 'Nowy / demo 2026', estimated: false,
+    length: 4719, wheelbase: 2704, height: 1750, boot: 498, bootText: '498–1404 l', clearance: 200, clearanceText: 'ok. 200 mm',
+    seats: '5', power: 306, accel: 7.9, fuel: 7.2, fuelText: '7,0–7,8 l po rozładowaniu baterii, do 86 km na prądzie (WLTP)',
+    engines: ['2.4 PHEV 306 KM S-AWC'],
+    drives: ['phev'], drivetrain: 'S-AWC, dwa silniki elektryczne', gearbox: 'Przekładnia jednobiegowa (napęd hybrydowy)',
+    ratings: { comfort: 8, handling: 7, reliability: 8, space: 8, offroad: 8 }, highway: 6, city: 9,
+    desc: 'Plug-in, który na co dzień jeździ jak elektryk, a zimą korzysta z dopracowanego napędu S-AWC.',
+    pros: ['Do 86 km na prądzie', 'Bardzo skuteczny napęd S-AWC', 'Ładowanie prądem stałym', 'Ogromna różnica między ceną demo a katalogiem'],
+    cons: ['Traci sens bez ładowania w domu', 'Wysokie nadwozie szumi na autostradzie', 'Bez opcji 7 miejsc na naszym rynku'],
+    recEngine: '2.4 PHEV 306 KM', recTrim: 'Instyle',
+    note: 'Demo w topowej wersji Instyle kosztuje 209 900 zł wobec 298 900 zł w katalogu.',
+    links: { official: 'https://www.mitsubishi-motors.pl/modele/outlander-phev', otomoto: OTO + 'mitsubishi/outlander?search%5Bfilter_float_year%3Afrom%5D=2025', youtube: YT('Mitsubishi Outlander PHEV 2025 recenzja test PL') }
+  },
+  {
+    id: 'tayron', name: 'VW Tayron', gen: 'I generacja, od 2025', category: 'mid', body: 'suv', boxy: false,
+    priceMin: 153900, priceMax: 212500, condition: 'Nowy 2026', estimated: false,
+    length: 4792, wheelbase: 2789, height: 1668, boot: 885, bootText: '885 l (5 miejsc), 850 l (7 miejsc, złożony 3. rząd)', clearance: 190, clearanceText: 'ok. 190 mm',
+    seats: '5 lub 7', power: 204, accel: 7.7, fuel: 8.0, fuelText: '6,3–6,8 l (1.5 eTSI), 7,8–8,4 l (2.0 TSI), 5,8–6,4 l (TDI)',
+    engines: ['1.5 eTSI MHEV 150 KM', '2.0 TSI 4Motion 204 / 265 KM', '2.0 TDI 150 KM', '2.0 TDI 4Motion 193 KM', '1.5 eHybrid PHEV 204 / 272 KM'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Przedni lub 4Motion', gearbox: 'DSG 7 (PHEV: DSG 6)',
+    ratings: { comfort: 8, handling: 7, reliability: 7, space: 10, offroad: 7 }, highway: 8, city: 6,
+    desc: 'Następca Tiguana Allspace z największym bagażnikiem w zestawieniu i opcją 7 miejsc.',
+    pros: ['Największy bagażnik: 885 l', 'Opcja 7 miejsc od 153 900 zł', 'Pełna gama silników', 'Rabat blisko 60 tys. zł na R-Line Plus'],
+    cons: ['Trzeci rząd raczej dla dzieci', '1.5 eTSI słabe przy pełnym obciążeniu', 'Obsługa oparta na ekranie'],
+    recEngine: '2.0 TSI 4Motion 204 KM lub 2.0 TDI', recTrim: 'R-Line Plus 4Motion',
+    note: '7-osobowy 1.5 eTSI Life Plus jest od 153 900 zł. 2.0 TSI 204 KM 4Motion R-Line Plus kosztuje 212 500 zł zamiast 270 850 zł.',
+    deal: { version: '2.0 TSI 204 KM 4Motion R-Line Plus', price: 212500, prefix: '', save: 'katalog 270 850 zł' },
+    links: { official: 'https://www.volkswagen.pl/pl/modele/tayron.html', otomoto: OTO + 'volkswagen/tayron', youtube: YT('Volkswagen Tayron recenzja test PL') }
+  },
+  {
+    id: 'santafe', name: 'Hyundai Santa Fe', gen: 'MX5, od 2024', category: 'large', body: 'suv', boxy: true,
+    priceMin: 208650, priceMax: 248665, condition: 'Nowy 2026', estimated: false,
+    length: 4830, wheelbase: 2815, height: 1720, boot: 711, bootText: '711 l (5 miejsc), 628 l (7 miejsc, złożony 3. rząd)', clearance: 177, clearanceText: '177 mm',
+    seats: '5, 6 lub 7', power: 239, accel: 9.2, fuel: 7.2, fuelText: '6,8–7,2 l WLTP (HEV AWD)',
+    engines: ['1.6 T-GDI HEV 239 KM (2WD / 4WD)', '1.6 T-GDI PHEV 4WD 253–288 KM zależnie od rocznika'],
+    drives: ['hev', 'phev'], drivetrain: '2WD lub 4WD', gearbox: 'Automat 6',
+    ratings: { comfort: 8, handling: 6, reliability: 8, space: 10, offroad: 7 }, highway: 7, city: 7,
+    desc: 'Rodzinny salon na kołach: kanciaste nadwozie, ogromna klapa bagażnika i komplet wyposażenia w cenie.',
+    pros: ['Przestrzeń jak w vanie, 6 lub 7 miejsc', 'Bardzo bogata wersja Calligraphy', '5 lat gwarancji bez limitu kilometrów', 'Rabat 57–61 tys. zł'],
+    cons: ['Kanciaste nadwozie szumi przy 140 km/h', '1.6 turbo wysila się pod obciążeniem', 'Kontrowersyjny tył'],
+    recEngine: '1.6 T-GDI HEV 4WD', recTrim: 'Calligraphy 4WD, 6 lub 7 miejsc',
+    note: 'Ceny nowych aut to 208 650 – 248 665 zł. Topowa Calligraphy 4WD jest dostępna z rabatem 57–61 tys. zł.',
+    deal: { version: 'Calligraphy 4WD, 6/7 miejsc', price: 248665, prefix: 'do ', save: 'rabat 57–61 tys. zł' },
+    links: { official: 'https://www.hyundai.com/pl/pl/modele/nowy-santa-fe-hybrid.html', otomoto: OTO + 'hyundai/santa-fe/od-2024', youtube: YT('Hyundai Santa Fe 2024 hybryda recenzja test PL') }
+  },
+  {
+    id: 'gle', name: 'Mercedes GLE', gen: 'W167, od 2019', category: 'large', body: 'suv', boxy: false,
+    priceMin: 219900, priceMax: 465000, condition: 'Używany i nowy', estimated: true,
+    length: 4924, wheelbase: 2995, height: 1797, boot: 630, bootText: '630–2055 l', clearance: 200, clearanceText: 'ok. 200 mm, więcej z Airmatic',
+    seats: '5 lub 7', power: 330, accel: 5.7, fuel: 7.8, fuelText: '7,0–7,5 l (300d), 7,5–8,3 l (400d / 450d), 9,5–10,5 l (450)',
+    engines: ['300d 4MATIC 245–269 KM', '400d 4MATIC 330 KM', '450d 4MATIC 367 KM', '450 4MATIC 367–381 KM', '350de / 400e PHEV'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: '4MATIC', gearbox: '9G-TRONIC',
+    ratings: { comfort: 10, handling: 7, reliability: 7, space: 9, offroad: 8 }, highway: 10, city: 4,
+    desc: 'Pełnowymiarowy SUV klasy wyższej, z Airmatic i rzędową szóstką diesla stworzony do długich tras.',
+    pros: ['Wzorowy komfort z Airmatic', 'Świetne diesle R6 (400d i 450d)', 'Najdłuższy rozstaw osi w zestawieniu', 'Prestiż i wyciszenie'],
+    cons: ['Wysokie koszty serwisu i opon', 'Drogi już na starcie', 'Nieporęczny w ciasnym mieście'],
+    recEngine: '400d 4MATIC (używany) lub 450d 4MATIC (nowy)', recTrim: 'AMG Line z Airmatic',
+    note: 'Nowy po liftingu startuje od ok. 419 tys. zł, więc najwięcej sensu mają auta 3–5-letnie. Widełki cenowe są szacunkowe.',
+    links: { official: 'https://www.mercedes-benz.pl/passengercars/models/suv/gle/overview.html', otomoto: OTO + 'mercedes-benz/gle-klasa/od-2019', youtube: YT('Mercedes GLE W167 recenzja test PL') }
+  },
+  {
+    id: 'touareg', name: 'VW Touareg', gen: 'III generacja, od 2018', category: 'large', body: 'suv', boxy: false,
+    priceMin: 149900, priceMax: 344900, condition: 'Używany 2021–2023', estimated: false,
+    length: 4902, wheelbase: 2899, height: 1717, boot: 810, bootText: '810–1800 l', clearance: 215, clearanceText: 'ok. 215 mm, więcej z pneumatyką',
+    seats: '5', power: 286, accel: 6.4, fuel: 7.8, fuelText: '7,3–8,3 l (V6 TDI)',
+    engines: ['3.0 V6 TDI 231 KM', '3.0 V6 TDI 286 KM', '3.0 V6 TSI 340 KM', '3.0 eHybrid PHEV 381 / 462 KM'],
+    drives: ['diesel', 'benzyna', 'phev'], drivetrain: '4Motion (Torsen)', gearbox: 'ZF 8HP',
+    ratings: { comfort: 9, handling: 8, reliability: 8, space: 9, offroad: 8 }, highway: 10, city: 4,
+    desc: 'Najlepszy połykacz kilometrów w zestawieniu: V6 TDI, ZF 8HP, pneumatyka i platforma wspólna z Audi Q7.',
+    pros: ['Komfort klasy Q7 za mniejsze pieniądze', 'Elastyczne V6 TDI z ZF 8HP', 'Bagażnik 810 l', 'Uciąg 3500 kg'],
+    cons: ['Pneumatyka kosztowna w naprawie po gwarancji', 'Brak trzeciego rzędu siedzeń', 'Duży ekran wymaga przyzwyczajenia'],
+    recEngine: '3.0 V6 TDI 286 KM', recTrim: 'Elegance lub R-Line z pneumatyką i skrętną tylną osią',
+    note: 'Krajowe auta z 2021 r. zaczynają się od ok. 150 tys. zł, a R-Line z 2023 r. z małym przebiegiem kosztuje 300–345 tys. zł.',
+    links: { official: 'https://www.volkswagen.pl/pl/modele/touareg.html', otomoto: OTO + 'volkswagen/touareg/od-2021', youtube: YT('Volkswagen Touareg 3.0 TDI recenzja test PL') }
+  },
+  {
+    id: 'grandcherokee', name: 'Jeep Grand Cherokee', gen: 'WK2 3.6 V6 / WL 4xe', category: 'large', body: 'suv', boxy: true,
+    priceMin: 96000, priceMax: 299900, condition: 'Używany', estimated: true,
+    length: 4828, wheelbase: 2915, height: 1792, boot: 782, bootText: '782 l do dachu (WK2)', clearance: 218, clearanceText: '218 mm, do ok. 270 mm z Quadra-Lift',
+    seats: '5', power: 286, accel: 8.3, fuel: 11.5, fuelText: '11–13 l (3.6 V6), 4xe po rozładowaniu ok. 10–11 l',
+    engines: ['WK2 3.6 V6 Pentastar 286 KM', 'WK2 3.0 CRD 250 KM', 'WL 2.0 4xe PHEV 380 KM'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Quadra-Trac II / Quadra-Drive II z reduktorem', gearbox: 'Automat 8',
+    ratings: { comfort: 8, handling: 6, reliability: 7, space: 8, offroad: 10 }, highway: 7, city: 2,
+    desc: 'Jedyny w zestawieniu z reduktorem i prawdziwym zacięciem terenowym.',
+    pros: ['Reduktor i realne zdolności terenowe', 'Prosty, wolnossący silnik 3.6 V6', 'Dobrze znosi instalację LPG', 'Niska cena wejścia'],
+    cons: ['Wysokie spalanie benzyny', 'Pneumatyka Quadra-Lift bywa kapryśna', 'Dużo powypadkowych aut z USA'],
+    recEngine: '3.6 V6 (WK2) do terenu, 2.0 4xe (WL) na co dzień', recTrim: 'Trailhawk, Overland lub Summit',
+    note: 'WK2 z 2019 r. bez szkód kosztuje zwykle 96–125 tys. zł. Oferty poniżej 70 tys. zł to najczęściej auta uszkodzone. Ceny WL 4xe są szacunkowe.',
+    links: { official: 'https://www.jeep.pl/', otomoto: OTO + 'jeep/grand-cherokee/od-2016', youtube: YT('Jeep Grand Cherokee 3.6 V6 4xe recenzja test PL') }
+  },
+  {
+    id: 'v90cc', name: 'Volvo V90 Cross Country', gen: '2017–2025', category: 'wagon', body: 'kombi', boxy: false,
+    priceMin: 164900, priceMax: 239900, condition: 'Używany / wyprzedaż', estimated: false,
+    length: 4960, wheelbase: 2941, height: 1543, boot: 551, bootText: '551–1517 l', clearance: 210, clearanceText: '210 mm',
+    seats: '5', power: 235, accel: 7.5, fuel: 6.5, fuelText: '6,2–7,0 l (diesel), 8,0–9,0 l (B5 / B6)',
+    engines: ['B5 AWD benzyna MHEV 250 KM', 'B6 AWD benzyna MHEV 300 KM', 'D5 AWD diesel 235 KM', 'B5 AWD diesel MHEV 235 KM'],
+    drives: ['benzyna', 'diesel'], drivetrain: 'AWD', gearbox: 'Automat 8',
+    ratings: { comfort: 10, handling: 7, reliability: 8, space: 8, offroad: 7 }, highway: 10, city: 5,
+    desc: 'Krążownik szos o skandynawskim charakterze: cichy, miękki i z prześwitem SUV-a.',
+    pros: ['Wybitny komfort i wyciszenie', 'Prześwit 210 mm w kombi', 'Znakomite fotele', 'Diesel B5 / D5 stworzony w trasy'],
+    cons: ['Prawie 5 m długości utrudnia parkowanie', 'Bagażnik mniejszy, niż sugeruje sylwetka', 'Bez typowo sportowych doznań'],
+    recEngine: 'B5 AWD diesel 235 KM', recTrim: 'Ultimate lub Pro z pneumatyką tylnej osi',
+    note: 'Auta z lat 2022–2023 kosztują zwykle 175–212 tys. zł. Volvo Selekt z małym przebiegiem to ok. 240 tys. zł.',
+    links: { official: 'https://www.volvocars.com/pl/', otomoto: OTO + 'volvo/v90-cross-country', youtube: YT('Volvo V90 Cross Country recenzja test PL') }
+  },
+  {
+    id: 'v60cc', name: 'Volvo V60 Cross Country', gen: 'II generacja, od 2018', category: 'wagon', body: 'kombi', boxy: false,
+    priceMin: 99900, priceMax: 189900, condition: 'Używany 2022–2024', estimated: false,
+    length: 4787, wheelbase: 2875, height: 1499, boot: 519, bootText: '519–1441 l', clearance: 197, clearanceText: '197 mm',
+    seats: '5', power: 250, accel: 6.9, fuel: 7.4, fuelText: '7,2–8,0 l (B5), 5,8–6,4 l (B4 diesel)',
+    engines: ['B5 AWD benzyna MHEV 250 KM', 'B4 AWD diesel MHEV 197 KM', 'D4 AWD diesel 190 KM'],
+    drives: ['benzyna', 'diesel'], drivetrain: 'AWD', gearbox: 'Automat 8',
+    ratings: { comfort: 8, handling: 8, reliability: 8, space: 7, offroad: 7 }, highway: 9, city: 6,
+    desc: 'Zwarta alternatywa dla XC60: niższy środek ciężkości, lepsze prowadzenie i niemal ten sam prześwit.',
+    pros: ['Prowadzi się lepiej niż XC60', 'Prześwit 197 mm i AWD w standardzie', 'Niższe spalanie niż w SUV-ie', 'Te same fotele i bezpieczeństwo'],
+    cons: ['Ciaśniej z tyłu niż w V90', 'Mniejszy wybór ofert', 'Niższa pozycja za kierownicą niż w SUV-ie'],
+    recEngine: 'B5 AWD 250 KM lub B4 AWD diesel', recTrim: 'Plus lub Ultimate (Ultra)',
+    note: 'Rocznik 2023 z przebiegiem ok. 50 tys. km to ok. 175 tys. zł, a 2024 ok. 190 tys. zł. Oferty blisko 100 tys. zł mają przebiegi rzędu 160 tys. km.',
+    links: { official: 'https://www.volvocars.com/pl/v/cars/v60-cross-country/shop', otomoto: OTO + 'volvo/v60-cross-country', youtube: YT('Volvo V60 Cross Country recenzja test PL') }
+  },
+  {
+    id: 'allroad', name: 'Audi A6 Allroad', gen: 'C8, 2019–2025', category: 'wagon', body: 'kombi', boxy: false,
+    priceMin: 169999, priceMax: 299900, condition: 'Używany 2021–2023', estimated: false,
+    length: 4951, wheelbase: 2925, height: 1497, boot: 565, bootText: '565–1680 l', clearance: 184, clearanceText: '139–184 mm (pneumatyka)',
+    seats: '5', power: 286, accel: 5.9, fuel: 7.0, fuelText: '6,6–7,5 l (V6 TDI), 8,5–9,5 l (55 TFSI)',
+    engines: ['40 TDI quattro 204 KM', '45 TDI quattro 3.0 V6 245 KM', '50 TDI quattro 3.0 V6 286 KM', '55 TFSI quattro 3.0 V6 340 KM'],
+    drives: ['diesel', 'benzyna'], drivetrain: 'quattro', gearbox: 'Tiptronic 8 (V6 TDI), S tronic 7 (pozostałe)',
+    ratings: { comfort: 10, handling: 8, reliability: 7, space: 8, offroad: 7 }, highway: 10, city: 5,
+    desc: 'Klasa wyższa z pneumatyką w standardzie i silnikami V6. Wzorzec segmentu allroad.',
+    pros: ['Pneumatyka w standardzie', 'Kulturalne i mocne V6 TDI', 'Doskonałe wyciszenie', 'Napęd quattro i regulowany prześwit'],
+    cons: ['Kosztowny serwis pneumatyki i elektroniki', 'Dwa ekrany dotykowe rozpraszają', '40 TDI nie pasuje do charakteru auta'],
+    recEngine: '50 TDI quattro 286 KM z Tiptronikiem', recTrim: 'Matrix LED, skrętna tylna oś, akustyczne szyby',
+    note: 'Auta 45 / 50 TDI z 2021 r. kosztują 170–196 tys. zł, a dopieszczony rocznik 2023 blisko 300 tys. zł. W salonach jest już następna generacja (C9).',
+    links: { official: 'https://www.audi.pl/pl/modele/a6/a6-allroad/', otomoto: OTO + 'audi/a6-allroad/od-2019', youtube: YT('Audi A6 Allroad C8 recenzja test PL') }
+  },
+  {
+    id: 'allterrain', name: 'Mercedes Klasy E All-Terrain', gen: 'S213 i S214', category: 'wagon', body: 'kombi', boxy: false,
+    priceMin: 139900, priceMax: 325500, condition: 'Używany i nowy', estimated: false,
+    length: 4947, wheelbase: 2939, height: 1497, boot: 640, bootText: '640–1820 l (S213), 615 l (S214)', clearance: 156, clearanceText: 'ok. 121–156 mm (S213, pneumatyka)',
+    seats: '5', power: 194, accel: 8.0, fuel: 6.3, fuelText: '5,8–6,5 l (220d), 6,5–7,3 l (300d / 400d / 450d)',
+    engines: ['220d 4MATIC 194–197 KM', '300d 4MATIC 265 KM', '400d 4MATIC 330 KM (S213)', '450d 4MATIC 367 KM (S214)', 'E 450 4MATIC 367–381 KM', '300de PHEV 4MATIC (S214)'],
+    drives: ['diesel', 'benzyna', 'phev'], drivetrain: '4MATIC', gearbox: '9G-TRONIC',
+    ratings: { comfort: 10, handling: 8, reliability: 8, space: 9, offroad: 6 }, highway: 10, city: 5,
+    desc: 'Największy bagażnik wśród kombi klasy wyższej w zestawieniu, pneumatyka i oszczędne diesle.',
+    pros: ['Do 640 l i równa podłoga bagażnika', 'Pneumatyka w standardzie (Air Body Control / Airmatic)', '220d realnie spala ok. 6 l', 'Wysoka kultura jazdy'],
+    cons: ['Najmniejszy prześwit w zestawieniu', 'Nowy przekracza 320 tys. zł', 'Droższe części i serwis'],
+    recEngine: '300d lub 400d 4MATIC, a 220d dla oszczędnych', recTrim: 'Avantgarde lub Exclusive z Multibeam LED',
+    note: 'Używane 220d z 2020 r. od ok. 140 tys. zł, E 450 z 2021–2022 r. za 173–179 tys. zł. Nowy 220d All-Terrain od ok. 325 500 zł.',
+    links: { official: 'https://www.mercedes-benz.pl/passengercars/models.html', otomoto: OTO + 'mercedes-benz/e-klasa/od-2017/q-all-terrain', youtube: YT('Mercedes E All-Terrain recenzja test PL') }
+  },
+  {
+    id: 'outback', name: 'Subaru Outback', gen: 'VI generacja, 2.5i CVT', category: 'wagon', body: 'kombi', boxy: false,
+    priceMin: 149000, priceMax: 212900, condition: 'Używany 2022–2024', estimated: false,
+    length: 4870, wheelbase: 2745, height: 1675, boot: 561, bootText: '561–1822 l', clearance: 213, clearanceText: '213 mm',
+    seats: '5', power: 169, accel: 10.2, fuel: 8.6, fuelText: '8,0–9,0 l',
+    engines: ['2.5i boxer 169 KM'],
+    drives: ['benzyna'], drivetrain: 'Stały Symmetrical AWD', gearbox: 'CVT Lineartronic',
+    ratings: { comfort: 8, handling: 7, reliability: 9, space: 9, offroad: 9 }, highway: 7, city: 5,
+    desc: 'Pancerna prostota: wolnossący boxer, stały napęd AWD i 213 mm prześwitu.',
+    pros: ['Stały napęd Symmetrical AWD', 'Prześwit 213 mm i tryb X-Mode', 'Prosta, bezproblemowa mechanika', 'Bardzo dużo miejsca z tyłu'],
+    cons: ['169 KM to mało do szybkiej jazdy autostradą', 'CVT wyje pod obciążeniem', 'Spalanie wyższe niż w dieslach'],
+    recEngine: '2.5i 169 KM', recTrim: 'Platinum lub Field',
+    note: 'Auta z lat 2022–2024 kosztują 149–213 tys. zł. Oferty poniżej 60 tys. zł to zwykle auta uszkodzone.',
+    links: { official: 'https://www.subaru.pl/', otomoto: OTO + 'subaru/outback/od-2022', youtube: YT('Subaru Outback 2.5i recenzja test PL') }
+  },
+  {
+    id: 'superb', name: 'Skoda Superb Scout / VW Passat Alltrack', gen: 'Superb III i Passat B8', category: 'wagon', body: 'kombi', boxy: false,
+    priceMin: 105000, priceMax: 159900, condition: 'Używany 2020–2022', estimated: false,
+    length: 4862, wheelbase: 2836, height: 1492, boot: 660, bootText: '660–1950 l (Superb), 639 l (Passat)', clearance: 164, clearanceText: 'ok. 164 mm (Superb), ok. 174 mm (Passat)',
+    seats: '5', power: 200, accel: 7.6, fuel: 6.2, fuelText: '5,8–6,6 l (TDI), 8,5–9,5 l (TSI)',
+    engines: ['2.0 TDI 4x4 190 / 200 KM', '2.0 TSI 4x4 272 / 280 KM'],
+    drives: ['diesel', 'benzyna'], drivetrain: '4x4 / 4Motion', gearbox: 'DSG 7',
+    ratings: { comfort: 8, handling: 8, reliability: 8, space: 10, offroad: 6 }, highway: 9, city: 6,
+    desc: 'Najrozsądniejszy finansowo wybór: przestrzeń klasy wyższej, tani serwis i sprawdzone 2.0 TDI.',
+    pros: ['Najlepszy stosunek ceny do przestrzeni', 'Tanie części i serwis', 'Oszczędne 2.0 TDI z 4x4', 'Mnóstwo miejsca na nogi z tyłu'],
+    cons: ['Mniejszy prestiż niż marek premium', 'DSG wymaga regularnej wymiany oleju', 'Prześwit tylko nieco większy niż w zwykłym kombi'],
+    recEngine: '2.0 TDI 200 KM 4x4 DSG', recTrim: 'Superb Scout lub Passat Alltrack z DCC',
+    note: 'Superb Scout 2.0 TDI z lat 2020–2022 kosztuje zwykle 119–155 tys. zł, a 2.0 TSI 280 KM do ok. 160 tys. zł.',
+    links: { official: 'https://www.skoda-auto.pl/', otomoto: OTO + 'skoda/superb/q-scout', youtube: YT('Skoda Superb Scout Passat Alltrack recenzja test PL') },
+    extraLink: { label: 'OtoMoto: Passat Alltrack', url: OTO + 'volkswagen/passat-alltrack' }
+  }
+];
+
+/* ---------- Słowniki ---------- */
+const CATS = { all: 'Wszystkie', compact: 'Kompaktowe SUV', mid: 'Średnie SUV', large: 'Wyższe SUV', wagon: 'Kombi CC/XC' };
+const DRIVES = { benzyna: 'Benzyna / MHEV', diesel: 'Diesel', hev: 'Hybryda HEV', phev: 'Plug-in PHEV' };
+const RATINGS = { comfort: 'Komfort', handling: 'Prowadzenie', reliability: 'Niezawodność', space: 'Przestrzeń', offroad: 'Teren i uniwersalność' };
+const BUDGETS = [[150000, 'do 150 tys. zł'], [180000, 'do 180 tys. zł'], [220000, 'do 220 tys. zł'], [260000, 'do 260 tys. zł'], [0, 'bez limitu']];
+const PRIOS = {
+  space: { label: 'Przestrzeń', score: v => v.ratings.space * .7 + Math.min(10, v.boot / 85) * .3, why: v => `${v.boot} l bagażnika` },
+  reliability: { label: 'Niezawodność', score: v => v.ratings.reliability, why: v => `niezawodność ${v.ratings.reliability}/10` },
+  highway: { label: 'Trasy autostradowe', score: v => v.highway, why: v => `w trasie ${v.highway}/10` },
+  city: { label: 'Niski koszt w mieście', score: v => v.city, why: v => `koszt w mieście ${v.city}/10` },
+  handling: { label: 'Prowadzenie', score: v => v.ratings.handling, why: v => `prowadzenie ${v.ratings.handling}/10` },
+  offroad: { label: 'Teren i zima', score: v => v.ratings.offroad, why: v => `teren ${v.ratings.offroad}/10` }
+};
+const BODIES = [['any', 'Bez znaczenia'], ['suv', 'SUV'], ['kombi', 'Kombi CC/XC']];
+const MAX_COMPARE = 3;
+
+VEHICLES.forEach(v => {
+  const r = Object.values(v.ratings);
+  v.overall = r.reduce((a, b) => a + b, 0) / r.length;
+  v.haystack = fold([v.name, v.gen, v.desc, v.note, v.condition, v.recEngine, v.recTrim, v.drivetrain, v.gearbox, CATS[v.category],
+    v.engines.join(' '), v.drives.map(d => DRIVES[d]).join(' '), v.pros.join(' '), v.name.includes('VW') ? 'Volkswagen' : ''].join(' '));
+});
+
+/* ---------- Pomocnicze ---------- */
+const $ = id => document.getElementById(id);
+const byId = id => VEHICLES.find(v => v.id === id);
+function fold(s) { return s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+const nf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+const dec = n => n.toFixed(1).replace('.', ',');
+const zl = n => nf(n) + '\u00a0zł';
+const priceText = v => `${nf(v.priceMin)} – ${nf(v.priceMax)}${v.priceOpen ? '+' : ''}\u00a0zł`;
+function plural(n) {
+  if (n === 1) return 'model';
+  const d = n % 10, h = n % 100;
+  return d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? 'modele' : 'modeli';
+}
+
+const state = { q: '', cat: 'all', drive: 'all', sort: 'overall', view: 'cards', ids: null, compare: [], wiz: { budget: 220000, prios: ['space'], body: 'any' } };
+
+/* ---------- Sylwetka w skali: 1 jednostka = 1 cm ---------- */
+function carSvg(v) {
+  const L = v.length / 10, W = v.wheelbase / 10, H = v.height / 10, base = 22, G = 186, R = 36, A = 41;
+  const wagon = v.body === 'kombi', y = h => (G - h).toFixed(1);
+  const fa = (L - W) * .45, ra = fa + W;
+  const hood = wagon ? 74 : 86, belt = wagon ? 97 : 110;
+  const a0 = fa + (wagon ? 54 : 46), a1 = a0 + (wagon ? 74 : 62);
+  const roof = L - (v.boxy ? 30 : wagon ? 62 : 52), tail = L - (v.boxy ? 7 : 12);
+  const chord = Math.sqrt(A * A - (R - base) ** 2);
+  const body = `M5 ${y(base + 6)} Q0 ${y(hood - 22)} 9 ${y(hood)} Q${a0 * .45} ${y(belt - 3)} ${a0} ${y(belt)} L${a1} ${y(H - 5)} Q${a1 + 45} ${y(H + 1)} ${a1 + 100} ${y(H)} L${roof} ${y(H - (v.boxy ? 3 : 9))} Q${roof + 10} ${y(H - 10)} ${tail} ${y(belt)} Q${L} ${y(belt - 12)} ${L} ${y(58)} L${L - 5} ${y(base + 6)} L${ra + chord} ${y(base)} A${A} ${A} 0 1 0 ${ra - chord} ${y(base)} L${fa + chord} ${y(base)} A${A} ${A} 0 1 0 ${fa - chord} ${y(base)} Z`;
+  const wt = H - 13, mid = (a1 + roof) / 2 - 6;
+  const g1 = `M${a0 + 20} ${y(belt + 2)} L${a1 + 7} ${y(wt)} L${mid} ${y(wt + 2)} L${mid} ${y(belt + 2)} Z`;
+  const g2 = `M${mid + 7} ${y(belt + 2)} L${mid + 7} ${y(wt + 2)} L${roof - 8} ${y(wt - (v.boxy ? 0 : 6))} L${tail - (v.boxy ? 16 : 26)} ${y(belt + 2)} Z`;
+  const wheel = x => `<circle cx="${x}" cy="${G - R}" r="${R}" fill="var(--ink)"/><circle cx="${x}" cy="${G - R}" r="23" fill="var(--panel)"/><circle cx="${x}" cy="${G - R}" r="6" fill="var(--ink)"/>`;
+  return `<svg viewBox="-6 0 510 208" class="w-full h-auto block" aria-hidden="true"><g><path d="${body}" fill="var(--accent)"/><path d="${g1}${g2}" fill="var(--accent-soft)"/>${wheel(fa)}${wheel(ra)}</g><path d="M0 ${G}H498" stroke="var(--line)" stroke-width="1.5"/><path d="M0 200H${L}M0 194v12M${L} 194v12" stroke="var(--muted)" stroke-width="1.5" fill="none"/></svg>`;
+}
+
+/* ---------- Fragmenty ---------- */
+const ext = (url, label, cls, title) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}" aria-label="${title}">${label}</a>`;
+function linkBar(v) {
+  const c = 'flex-1 inline-flex items-center justify-center min-h-11 text-sm font-semibold hover:bg-asoft hover:text-accent transition-colors';
+  return ext(v.links.official, 'Producent', c, `${v.name}: strona producenta (nowa karta)`) +
+    ext(v.links.otomoto, 'OtoMoto', c, `${v.name}: oferty na OtoMoto (nowa karta)`) +
+    ext(v.links.youtube, 'YouTube', c, `${v.name}: recenzje na YouTube (nowa karta)`);
+}
+function meter(label, val, big) {
+  return `<div><div class="flex justify-between text-sm"><span class="${big ? 'font-semibold' : 'text-muted'}">${label}</span><span class="num font-semibold">${big ? dec(val) : val}/10</span></div>
+    <div class="mt-1.5 h-1.5 rounded-full bg-sunk overflow-hidden"><div class="bar h-full rounded-full bg-accent" style="width:${val * 10}%"></div></div></div>`;
+}
+const spec = (l, val) => `<div class="min-w-0"><dt class="text-xs text-muted">${l}</dt><dd class="num font-semibold whitespace-nowrap">${val}</dd></div>`;
+const cmpBox = v => `<label class="inline-flex items-center gap-2 min-h-11 text-sm font-medium"><input type="checkbox" class="size-5 accent-(--accent)" data-compare="${v.id}" ${state.compare.includes(v.id) ? 'checked' : ''} aria-label="Porównaj: ${v.name}"><span>Porównaj</span></label>`;
+const estTag = v => v.estimated ? ' <span class="text-xs font-medium text-deal whitespace-nowrap">szacunek</span>' : '';
+
+/* ---------- Lista ---------- */
+const SORTS = {
+  overall: (a, b) => b.overall - a.overall, reliability: (a, b) => b.ratings.reliability - a.ratings.reliability || b.overall - a.overall,
+  priceAsc: (a, b) => a.priceMin - b.priceMin, priceDesc: (a, b) => b.priceMin - a.priceMin,
+  length: (a, b) => b.length - a.length, boot: (a, b) => b.boot - a.boot
+};
+function visible() {
+  const words = fold(state.q).split(/\s+/).filter(Boolean);
+  return VEHICLES.filter(v => (state.cat === 'all' || v.category === state.cat) && (state.drive === 'all' || v.drives.includes(state.drive)) &&
+    (!state.ids || state.ids.includes(v.id)) && words.every(w => v.haystack.includes(w))).sort(SORTS[state.sort]);
+}
+function cardHtml(v, i) {
+  return `<article class="card-in flex flex-col rounded-2xl border border-line bg-panel overflow-hidden" style="animation-delay:${Math.min(i, 8) * 30}ms">
+    <div class="px-5 pt-4">
+      <div class="flex justify-between gap-3 text-sm"><span class="font-semibold text-accent">${CATS[v.category]}</span><span class="text-muted text-right">${v.condition}</span></div>
+      <div class="mt-3">${carSvg(v)}</div>
+      <h3 class="wide mt-3 text-lg font-bold leading-snug text-balance">${v.name}</h3>
+      <p class="text-sm text-muted">${v.gen}</p>
+      <p class="num mt-3 text-xl font-bold">${priceText(v)}${estTag(v)}</p>
+    </div>
+    <dl class="grid grid-cols-3 gap-3 px-5 mt-4">${spec('Długość', nf(v.length) + ' mm')}${spec('Bagażnik', v.boot + ' l')}${spec('Prześwit', v.clearance + ' mm')}</dl>
+    <div class="px-5 mt-4">${meter('Ocena ogólna', v.overall, true)}</div>
+    <div class="mt-auto px-5 py-3 flex items-center justify-between gap-3">${cmpBox(v)}<button type="button" class="btn-main" data-details="${v.id}" aria-label="Szczegóły: ${v.name}">Szczegóły</button></div>
+    <div class="flex border-t border-line divide-x divide-line">${linkBar(v)}</div>
+  </article>`;
+}
+function tableHtml(list) {
+  const th = (t, r) => `<th scope="col" class="px-3 py-3 font-semibold whitespace-nowrap ${r ? 'text-right' : 'text-left'}">${t}</th>`;
+  const td = t => `<td class="num px-3 py-2 text-right whitespace-nowrap">${t}</td>`;
+  const a = 'inline-flex items-center min-h-11 px-1 font-semibold text-accent hover:underline';
+  return `<div class="overflow-x-auto rounded-2xl border border-line bg-panel" tabindex="0" role="region" aria-label="Tabela zbiorcza modeli">
+    <table class="w-full text-sm border-collapse"><thead class="bg-sunk"><tr>
+      <th scope="col" class="sm:sticky left-0 z-10 bg-sunk px-4 py-3 text-left font-semibold">Model</th>${th('Segment')}${th('Cena', 1)}${th('Długość', 1)}${th('Bagażnik', 1)}${th('Prześwit', 1)}${th('Spalanie', 1)}${th('Niezawodność', 1)}${th('Ocena', 1)}${th('Linki')}${th('Porównaj')}
+    </tr></thead><tbody>${list.map(v => `<tr class="border-t border-line">
+      <th scope="row" class="sm:sticky left-0 z-10 bg-panel px-4 py-2 text-left min-w-44 max-w-60"><button type="button" class="min-h-11 text-left font-semibold hover:text-accent underline decoration-line underline-offset-4" data-details="${v.id}">${v.name}</button></th>
+      <td class="px-3 py-2 whitespace-nowrap">${CATS[v.category]}</td>${td(priceText(v) + estTag(v))}${td(nf(v.length) + ' mm')}${td(v.boot + ' l')}${td(v.clearance + ' mm')}${td(dec(v.fuel) + ' l')}${td(v.ratings.reliability + '/10')}${td(`<b>${dec(v.overall)}</b>`)}
+      <td class="px-3 py-2 whitespace-nowrap"><span class="flex gap-3">${ext(v.links.official, 'Producent', a, `${v.name}: strona producenta (nowa karta)`)}${ext(v.links.otomoto, 'OtoMoto', a, `${v.name}: oferty na OtoMoto (nowa karta)`)}${ext(v.links.youtube, 'YouTube', a, `${v.name}: recenzje na YouTube (nowa karta)`)}</span></td>
+      <td class="px-3 py-2">${cmpBox(v)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderList() {
+  const list = visible();
+  $('count').textContent = `${list.length} ${plural(list.length)} z ${VEHICLES.length}`;
+  $('cats').innerHTML = Object.entries(CATS).map(([k, l]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${state.cat === k}">${l}</button>`).join('');
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view));
+  const chip = $('budgetChip');
+  chip.hidden = !state.ids;
+  chip.innerHTML = state.ids ? '<button type="button" class="btn-line" data-act="clearIds">Lista zawężona przez kreator. Pokaż wszystkie</button>' : '';
+  $('list').innerHTML = !list.length
+    ? '<div class="rounded-2xl border border-line bg-panel p-8 text-center"><p class="font-semibold">Żaden model nie spełnia tych warunków.</p><p class="mt-1 text-sm text-muted">Zmień szukane słowo, napęd lub kategorię.</p><button type="button" class="btn-main mt-4" data-act="reset">Wyczyść filtry</button></div>'
+    : state.view === 'table' ? tableHtml(list) : `<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${list.map(cardHtml).join('')}</div>`;
+}
+
+/* ---------- Hity wyprzedaży ---------- */
+function renderDeals() {
+  $('dealList').innerHTML = ['santafe', 'tayron', 'xc60', 'terramar'].map(byId).map(v => `<button type="button" data-details="${v.id}" class="flex flex-col text-left rounded-xl bg-panel p-4 border border-transparent hover:border-deal transition-colors">
+    <span class="font-bold">${v.name}</span><span class="text-sm text-muted">${v.deal.version}</span>
+    <span class="mt-auto pt-3 flex flex-wrap items-baseline gap-x-3"><span class="num text-xl font-bold">${v.deal.prefix}${zl(v.deal.price)}</span><span class="num text-sm font-semibold text-deal">${v.deal.save}</span></span></button>`).join('');
+}
+
+/* ---------- Kreator ---------- */
+function wizardMatches() {
+  const { budget, prios, body } = state.wiz;
+  return VEHICLES.filter(v => (!budget || v.priceMin <= budget) && (body === 'any' || v.body === body)).map(v => {
+    const main = prios.reduce((s, p) => s + PRIOS[p].score(v), 0) / prios.length;
+    const fit = !budget ? 1 : Math.min(1, (budget - v.priceMin) / Math.max(1, v.priceMax - v.priceMin));
+    return { v, score: main * .72 + v.overall * .2 + fit * .8 };
+  }).sort((a, b) => b.score - a.score);
+}
+function renderWizard() {
+  const w = state.wiz, all = wizardMatches(), top = all.slice(0, 3);
+  $('wizOut').innerHTML = top.length ? top.map(({ v, score }, i) => `<li><button type="button" data-details="${v.id}" class="w-full grid grid-cols-[4.5rem_1fr_auto] sm:grid-cols-[8rem_1fr_auto] items-center gap-3 sm:gap-4 rounded-xl border ${i ? 'border-line' : 'border-accent bg-asoft'} p-3 text-left hover:border-accent transition-colors">
+      <span>${carSvg(v)}</span>
+      <span class="min-w-0"><span class="block font-bold leading-snug">${i + 1}. ${v.name}</span><span class="num block text-sm text-muted">od ${zl(v.priceMin)}, ${w.prios.map(p => PRIOS[p].why(v)).join(', ')}</span></span>
+      <span class="num text-right"><span class="block text-xl font-bold">${Math.min(99, Math.round(score * 10))}%</span><span class="block text-xs text-muted">zgodności</span></span></button></li>`).join('')
+    : '<li class="rounded-xl bg-sunk p-4 text-sm">Brak aut w tym budżecie. Zwiększ kwotę albo zmień nadwozie.</li>';
+  const b = $('wizApply');
+  b.hidden = !all.length;
+  b.textContent = `Pokaż na liście wszystkie pasujące (${all.length})`;
+}
+function buildWizard() {
+  const opt = (type, name, val, label, on) => `<label class="chip"><input type="${type}" name="${name}" value="${val}" class="sr-only" ${on ? 'checked' : ''}>${label}</label>`;
+  $('wizBudget').innerHTML = BUDGETS.map(([n, l]) => opt('radio', 'budget', n, l, n === state.wiz.budget)).join('');
+  $('wizPrio').innerHTML = Object.entries(PRIOS).map(([k, p]) => opt('checkbox', 'prio', k, p.label, state.wiz.prios.includes(k))).join('');
+  $('wizBody').innerHTML = BODIES.map(([k, l]) => opt('radio', 'body', k, l, k === state.wiz.body)).join('');
+}
+
+/* ---------- Okna ---------- */
+function openDialog(d) { if (!d.open) d.showModal(); d.scrollTop = 0; document.documentElement.classList.add('noscroll'); }
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('close', () => { if (!document.querySelector('dialog[open]')) document.documentElement.classList.remove('noscroll'); });
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+});
+const closeBtn = '<button type="button" class="btn-line shrink-0" data-act="close">Zamknij</button>';
+
+function openDetails(id) {
+  const v = byId(id), row = (l, t) => `<div class="grid grid-cols-[8.5rem_1fr] gap-3 py-2 border-b border-line text-sm"><dt class="text-muted">${l}</dt><dd class="num font-medium">${t}</dd></div>`;
+  const li = (arr, sign, cls) => arr.map(t => `<li class="flex gap-2"><span class="${cls} font-bold" aria-hidden="true">${sign}</span><span>${t}</span></li>`).join('');
+  $('details').innerHTML = `
+    <div class="sticky top-0 z-10 bg-panel border-b border-line px-5 sm:px-8 py-4 flex items-start justify-between gap-4">
+      <div><h2 id="dTitle" class="wide text-xl sm:text-2xl font-bold leading-tight">${v.name}</h2><p class="text-sm text-muted">${CATS[v.category]}, ${v.gen}</p></div>${closeBtn}
+    </div>
+    <div class="px-5 sm:px-8 py-6 grid gap-8">
+      <div class="grid gap-6 md:grid-cols-2 items-center">
+        <div>${carSvg(v)}</div>
+        <div><p class="num text-2xl font-bold">${priceText(v)}${estTag(v)}</p><p class="text-sm text-muted">${v.condition}</p><p class="mt-3">${v.desc}</p><div class="mt-2">${cmpBox(v)}</div></div>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        ${ext(v.links.official, 'Strona producenta', 'btn-line min-h-13', `${v.name}: strona producenta (nowa karta)`)}
+        ${ext(v.links.otomoto, 'Oferty na OtoMoto', 'btn-main min-h-13', `${v.name}: oferty na OtoMoto (nowa karta)`)}
+        ${ext(v.links.youtube, 'Recenzje na YouTube', 'btn-line min-h-13', `${v.name}: recenzje na YouTube (nowa karta)`)}
+        ${v.extraLink ? ext(v.extraLink.url, v.extraLink.label, 'btn-line min-h-13 sm:col-start-2', `${v.extraLink.label} (nowa karta)`) : ''}
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        <section><h3 class="font-bold mb-3">Oceny</h3><div class="grid gap-3.5">${meter('Ocena ogólna', v.overall, true)}${Object.entries(RATINGS).map(([k, l]) => meter(l, v.ratings[k])).join('')}</div></section>
+        <section class="rounded-xl bg-asoft p-5"><h3 class="font-bold">Rekomendowana wersja</h3><p class="mt-3 text-sm text-muted">Silnik</p><p class="font-semibold">${v.recEngine}</p><p class="mt-3 text-sm text-muted">Wyposażenie</p><p class="font-semibold">${v.recTrim}</p>
+          <h3 class="font-bold mt-5">Notatka rynkowa, grudzień 2026</h3><p class="mt-1 text-sm">${v.note}</p></section>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        <section><h3 class="font-bold mb-2">Zalety</h3><ul class="grid gap-2 text-sm">${li(v.pros, '+', 'text-accent')}</ul></section>
+        <section><h3 class="font-bold mb-2">Wady</h3><ul class="grid gap-2 text-sm">${li(v.cons, '−', 'text-deal')}</ul></section>
+      </div>
+      <section><h3 class="font-bold mb-2">Dane techniczne</h3><dl class="grid md:grid-cols-2 gap-x-8">
+        ${row('Długość', nf(v.length) + ' mm')}${row('Rozstaw osi', nf(v.wheelbase) + ' mm')}${row('Wysokość', nf(v.height) + ' mm')}${row('Prześwit', v.clearanceText)}${row('Bagażnik', v.bootText)}${row('Liczba miejsc', v.seats)}${row('Napęd', v.drivetrain)}${row('Skrzynia', v.gearbox)}${row('Moc / 0–100 km/h', `${v.power} KM / ok. ${dec(v.accel)} s`)}${row('Spalanie', v.fuelText + ' na 100 km')}
+      </dl><p class="mt-4 text-sm text-muted">Dostępne silniki</p><ul class="mt-2 flex flex-wrap gap-2">${v.engines.map(e => `<li class="rounded-md bg-sunk px-2.5 py-1 text-sm">${e}</li>`).join('')}</ul></section>
+    </div>`;
+  openDialog($('details'));
+}
+
+const ROWS = [
+  { l: 'Cena od', g: v => v.priceMin, f: v => zl(v.priceMin), best: 'min' },
+  { l: 'Cena do', g: v => v.priceMax, f: v => zl(v.priceMax) + (v.priceOpen ? '+' : ''), best: 'min' },
+  { l: 'Stan', f: v => v.condition },
+  { l: 'Ocena ogólna', g: v => v.overall, f: v => dec(v.overall) + '/10', best: 'max' },
+  ...Object.entries(RATINGS).map(([k, l]) => ({ l, g: v => v.ratings[k], f: v => v.ratings[k] + '/10', best: 'max' })),
+  { l: 'Długość', hint: 'krótszy łatwiej zaparkować', g: v => v.length, f: v => nf(v.length) + ' mm', best: 'min' },
+  { l: 'Rozstaw osi', g: v => v.wheelbase, f: v => nf(v.wheelbase) + ' mm', best: 'max' },
+  { l: 'Wysokość', f: v => nf(v.height) + ' mm' },
+  { l: 'Bagażnik', g: v => v.boot, f: v => v.boot + ' l', best: 'max' },
+  { l: 'Prześwit', g: v => v.clearance, f: v => v.clearance + ' mm', best: 'max' },
+  { l: 'Liczba miejsc', f: v => v.seats },
+  { l: 'Moc', hint: 'polecana wersja', g: v => v.power, f: v => v.power + ' KM', best: 'max' },
+  { l: '0–100 km/h', g: v => v.accel, f: v => dec(v.accel) + ' s', best: 'min' },
+  { l: 'Spalanie na 100 km', hint: 'typowe, mieszane', g: v => v.fuel, f: v => dec(v.fuel) + ' l', best: 'min' },
+  { l: 'Rodzaje napędu', f: v => v.drives.map(d => DRIVES[d]).join(', ') },
+  { l: 'Napęd osi', f: v => v.drivetrain }, { l: 'Skrzynia', f: v => v.gearbox },
+  { l: 'Polecany silnik', f: v => v.recEngine }, { l: 'Polecana wersja', f: v => v.recTrim }
+];
+function openCompare() {
+  const cars = state.compare.map(byId);
+  if (!cars.length) return;
+  const body = ROWS.map(r => {
+    let best = null;
+    if (r.best && cars.length > 1) {
+      const vals = cars.map(r.g);
+      if (new Set(vals).size > 1) best = Math[r.best](...vals);
+    }
+    return `<tr class="border-t border-line"><th scope="row" class="sticky left-0 bg-panel px-3 sm:px-5 py-3 text-left font-medium text-muted align-top w-28 sm:w-44">${r.l}${r.hint ? `<span class="block text-xs font-normal">${r.hint}</span>` : ''}</th>${cars.map(v => {
+      const win = best !== null && r.g(v) === best;
+      return `<td class="num px-3 sm:px-5 py-3 align-top ${win ? 'bg-asoft text-accent font-bold' : ''}">${r.f(v)}${win ? '<span class="block text-xs font-semibold">najlepszy wynik</span>' : ''}</td>`;
+    }).join('')}</tr>`;
+  }).join('');
+  $('compare').innerHTML = `<div class="flex flex-col max-h-[92dvh]">
+    <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-4"><div><h2 id="cTitle" class="wide text-xl font-bold">Porównanie bezpośrednie</h2>${cars.length < 2 ? '<p class="text-sm text-muted">Dodaj drugie auto, aby zobaczyć najlepsze wartości.</p>' : ''}</div>${closeBtn}</div>
+    <div class="overflow-auto overscroll-contain" tabindex="0" role="region" aria-label="Tabela porównania"><table class="w-full text-sm border-collapse" style="min-width:${7 + cars.length * 9}rem">
+      <thead><tr><td class="sticky left-0 bg-panel"></td>${cars.map(v => `<th scope="col" class="px-3 sm:px-5 py-4 text-left align-bottom" style="width:${80 / cars.length}%">${carSvg(v)}<button type="button" data-details="${v.id}" class="mt-2 min-h-11 text-left text-base font-bold leading-snug hover:text-accent underline decoration-line underline-offset-4">${v.name}</button></th>`).join('')}</tr></thead>
+      <tbody>${body}<tr class="border-t border-line"><th scope="row" class="sticky left-0 bg-panel px-3 sm:px-5 py-3 text-left font-medium text-muted">Oferty</th>${cars.map(v => `<td class="px-3 sm:px-5 py-3">${ext(v.links.otomoto, 'OtoMoto', 'btn-main', `${v.name}: oferty na OtoMoto (nowa karta)`)}</td>`).join('')}</tr></tbody></table></div></div>`;
+  openDialog($('compare'));
+}
+
+/* ---------- Porównanie: zaznaczanie ---------- */
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').style.opacity = 1;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').style.opacity = 0; }, 2600);
+}
+function syncCompare() {
+  document.querySelectorAll('[data-compare]').forEach(c => { c.checked = state.compare.includes(c.dataset.compare); });
+  $('tray').hidden = !state.compare.length;
+  $('trayItems').innerHTML = state.compare.map(byId).map(v => `<button type="button" data-remove="${v.id}" aria-label="Usuń z porównania: ${v.name}" class="inline-flex items-center gap-2 max-w-full rounded-lg bg-sunk px-3 min-h-11 text-sm font-semibold hover:bg-asoft"><span class="truncate">${v.name}</span><span aria-hidden="true">×</span></button>`).join('');
+  $('trayBtn').textContent = `Porównaj (${state.compare.length} z ${MAX_COMPARE})`;
+}
+function toggleCompare(id, on) {
+  if (on && !state.compare.includes(id)) {
+    if (state.compare.length >= MAX_COMPARE) toast('Możesz porównać najwyżej 3 auta. Usuń jedno z paska na dole.');
+    else state.compare.push(id);
+  } else if (!on) state.compare = state.compare.filter(x => x !== id);
+  syncCompare();
+}
+
+/* ---------- Motyw ---------- */
+function paintTheme() {
+  const dark = document.documentElement.classList.contains('dark');
+  $('theme').textContent = dark ? 'Tryb jasny' : 'Tryb ciemny';
+  $('theme').removeAttribute('aria-pressed');
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0f1514' : '#eef0ee';
+}
+$('theme').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('suv-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  paintTheme();
+});
+
+/* ---------- Zdarzenia ---------- */
+const ACTIONS = {
+  clear: () => { state.compare = []; syncCompare(); },
+  openCompare,
+  close: el => el.closest('dialog').close(),
+  clearIds: () => { state.ids = null; renderList(); },
+  reset: () => { Object.assign(state, { q: '', cat: 'all', drive: 'all', ids: null }); $('q').value = ''; $('drive').value = 'all'; renderList(); }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-details],[data-act],[data-cat],[data-view],[data-remove]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.details) openDetails(d.details);
+  else if (d.act) ACTIONS[d.act](el);
+  else if (d.cat) { state.cat = d.cat; renderList(); document.querySelector(`[data-cat="${d.cat}"]`).focus(); }
+  else if (d.view) { state.view = d.view; renderList(); }
+  else if (d.remove) toggleCompare(d.remove, false);
+});
+document.addEventListener('change', e => { if (e.target.dataset.compare) toggleCompare(e.target.dataset.compare, e.target.checked); });
+$('q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+$('drive').addEventListener('change', e => { state.drive = e.target.value; renderList(); });
+$('sort').addEventListener('change', e => { state.sort = e.target.value; renderList(); });
+$('wizard').addEventListener('submit', e => e.preventDefault());
+$('wizard').addEventListener('change', e => {
+  const t = e.target, w = state.wiz;
+  if (t.name === 'budget') w.budget = Number(t.value);
+  if (t.name === 'body') w.body = t.value;
+  if (t.name === 'prio') {
+    if (t.checked) { w.prios.push(t.value); if (w.prios.length > 2) w.prios.shift(); }
+    else if (w.prios.length > 1) w.prios = w.prios.filter(p => p !== t.value);
+    document.querySelectorAll('[name=prio]').forEach(c => { c.checked = w.prios.includes(c.value); });
+  }
+  renderWizard();
+});
+$('wizApply').addEventListener('click', () => {
+  Object.assign(state, { ids: wizardMatches().map(m => m.v.id), q: '', cat: 'all', drive: 'all' });
+  $('q').value = ''; $('drive').value = 'all';
+  renderList(); $('listH').scrollIntoView();
+});
+
+/* ---------- Start ---------- */
+paintTheme(); renderDeals(); buildWizard(); renderWizard(); renderList(); syncCompare();
+</script>
+</body>
+</html>
