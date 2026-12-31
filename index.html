@@ -74,6 +74,7 @@
     .shot-nav { @apply absolute top-1/2 -translate-y-1/2 grid place-items-center size-11 rounded-full bg-panel/90 text-ink text-2xl leading-none pb-1 shadow hover:text-accent; }
     .shot-thumb { @apply overflow-hidden rounded-md border-2 border-transparent opacity-70 hover:opacity-100; }
     .shot-thumb[aria-current="true"] { @apply border-accent opacity-100; }
+    .zoom-btn { @apply grid place-items-center size-11 rounded-full bg-black/60 text-white text-2xl leading-none hover:bg-white hover:text-black; outline-color: #fff; }
     .shot-open { @apply block w-full overflow-hidden cursor-pointer; }
   }
 </style>
@@ -175,6 +176,7 @@
 <div id="toast" role="status" popover="manual" class="pointer-events-none fixed inset-auto m-0 border-0 left-1/2 top-4 z-50 -translate-x-1/2 rounded-lg bg-ink text-paper px-4 py-3 text-sm font-medium opacity-0 transition-opacity w-max max-w-[90vw]"></div>
 
 <dialog id="details" aria-labelledby="dTitle" class="m-auto w-[min(60rem,100vw-1.5rem)] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl bg-panel p-0"></dialog>
+<dialog id="zoom" aria-label="Zdjęcie na pełnym ekranie" class="m-0 w-screen h-dvh max-w-none max-h-none overflow-hidden bg-black text-white p-0"></dialog>
 <dialog id="compare" aria-labelledby="cTitle" class="m-auto w-[min(72rem,100vw-1.5rem)] max-h-[92dvh] overflow-hidden rounded-2xl bg-panel p-0"></dialog>
 <dialog id="calc" aria-labelledby="kTitle" class="m-auto w-[min(76rem,100vw-1.5rem)] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl bg-panel p-0"></dialog>
 
@@ -637,9 +639,10 @@ function carousel(v) {
   const missing = Object.keys(gaps).filter(k => !ps.some(p => p.key === k)).map(k => gaps[k]);
   return `<section aria-roledescription="karuzela" aria-label="Zdjęcia: ${v.name}" class="min-w-0">
     <div class="relative overflow-hidden rounded-xl bg-sunk">
-      <div id="shots" class="shots flex overflow-x-auto" tabindex="0" role="group" aria-label="Przewijana galeria">${ps.map((p, i) => `<figure class="w-full shrink-0"><img src="${p.src}" width="1200" height="800" ${i ? 'loading="lazy"' : ''} decoding="async" alt="${v.name}: ${p.label}" class="block w-full aspect-3/2 object-cover"></figure>`).join('')}</div>
+      <div id="shots" class="shots flex overflow-x-auto" tabindex="0" role="group" aria-label="Przewijana galeria">${ps.map((p, i) => `<figure class="w-full shrink-0"><img src="${p.src}" width="1200" height="800" ${i ? 'loading="lazy"' : ''} decoding="async" alt="${v.name}: ${p.label}" data-act="zoom" class="block w-full aspect-3/2 object-cover cursor-zoom-in"></figure>`).join('')}</div>
       <button type="button" class="shot-nav left-2" data-act="shotPrev" aria-label="Poprzednie zdjęcie">‹</button>
       <button type="button" class="shot-nav right-2" data-act="shotNext" aria-label="Następne zdjęcie">›</button>
+      <button type="button" class="absolute right-2 top-2 inline-flex items-center gap-2 rounded-full bg-panel/90 px-4 min-h-11 text-sm font-semibold shadow hover:text-accent" data-act="zoom"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 1H1v5M10 1h5v5M6 15H1v-5M10 15h5v-5"/></svg>Powiększ</button>
     </div>
     <p id="shotCap" class="num mt-2 flex justify-between gap-3 text-sm font-medium" aria-live="polite"></p>
     <div id="shotThumbs" class="mt-2 grid grid-cols-8 gap-1.5">${ps.map((p, i) => `<button type="button" data-shot="${i}" aria-label="Zdjęcie ${i + 1}: ${p.label}" class="shot-thumb"><img src="${p.src}" alt="" loading="lazy" decoding="async" class="block w-full aspect-square object-cover"></button>`).join('')}</div>
@@ -664,6 +667,51 @@ function goShot(i) {
   box.scrollTo({ left: ((i + n) % n) * box.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 const shotIndex = () => Math.round($('shots').scrollLeft / $('shots').clientWidth);
+
+/* ---------- Zdjęcie na pełnym ekranie ----------
+   Strzałki i przesunięcie palcem zmieniają zdjęcie, kliknięcie przybliża 2 razy, po przybliżeniu zdjęcie się przewija. */
+const zoom = { v: null, i: 0, big: false };
+function openZoom() {
+  zoom.i = shotIndex();
+  $('zoom').innerHTML = `<div id="zoomBox" class="absolute inset-0 overflow-auto overscroll-contain flex"><img id="zoomImg" class="m-auto max-w-none shrink-0 select-none" draggable="false"></div>
+    <p id="zoomCap" class="num text-white absolute left-3 top-3 max-w-[calc(100%-9rem)] rounded-lg bg-black/60 px-3 py-2 text-sm font-medium" aria-live="polite"></p>
+    <div class="absolute right-3 top-3 flex gap-2"><button type="button" id="zoomBig" class="zoom-btn" data-act="zoomBig"></button><button type="button" class="zoom-btn" data-act="close" aria-label="Zamknij pełny ekran" autofocus>×</button></div>
+    <button type="button" class="zoom-btn absolute left-3 bottom-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" data-act="zoomPrev" aria-label="Poprzednie zdjęcie">‹</button>
+    <button type="button" class="zoom-btn absolute right-3 bottom-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" data-act="zoomNext" aria-label="Następne zdjęcie">›</button>`;
+  $('zoomImg').addEventListener('click', e => zoomTo(!zoom.big, e));
+  let from = null;
+  $('zoomBox').addEventListener('touchstart', e => { from = !zoom.big && e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  $('zoomBox').addEventListener('touchend', e => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY;
+    from = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5 && (!window.visualViewport || visualViewport.scale < 1.05)) zoomStep(dx < 0 ? 1 : -1);
+  });
+  zoomStep(0);
+  openDialog($('zoom'));
+}
+function zoomStep(d) {
+  const ps = photosOf(zoom.v), p = ps[zoom.i = (zoom.i + d + ps.length) % ps.length];
+  $('zoomImg').src = p.src; $('zoomImg').alt = `${zoom.v.name}: ${p.label}`;
+  $('zoomCap').textContent = `${p.label}, ${zoom.i + 1} z ${ps.length}`;
+  zoomTo(false);
+}
+function zoomTo(big, e) {
+  const img = $('zoomImg'), box = $('zoomBox'), b = img.getBoundingClientRect();
+  const x = e && b.width ? (e.clientX - b.left) / b.width : .5, y = e && b.height ? (e.clientY - b.top) / b.height : .5;
+  zoom.big = big;
+  const fit = 'min(100vw, 150dvh)'; // wszystkie zdjęcia mają proporcje 3:2
+  img.style.width = big ? `calc(${fit} * 2)` : fit;
+  img.style.aspectRatio = '3 / 2';
+  img.style.cursor = big ? 'zoom-out' : 'zoom-in';
+  if (big) { box.scrollLeft = x * img.offsetWidth - box.clientWidth / 2; box.scrollTop = y * img.offsetHeight - box.clientHeight / 2; }
+  $('zoomBig').textContent = big ? '−' : '+';
+  $('zoomBig').setAttribute('aria-label', big ? 'Oddal' : 'Przybliż');
+}
+$('zoom').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (!zoom.big) { e.preventDefault(); zoomStep(e.key === 'ArrowLeft' ? -1 : 1); } }
+});
+$('zoom').addEventListener('close', () => { const box = $('shots'); if (box) box.scrollTo({ left: zoom.i * box.clientWidth, behavior: 'instant' }); });
 
 /* ---------- Lista ---------- */
 const SORTS = {
@@ -800,6 +848,7 @@ function openDetails(id) {
     </div>`;
   openDialog($('details'));
   bindCarousel(v);
+  zoom.v = v;
 }
 
 const ROWS = [
@@ -887,6 +936,7 @@ const ACTIONS = {
   openCompare,
   close: el => el.closest('dialog').close(),
   shotPrev: () => goShot(shotIndex() - 1), shotNext: () => goShot(shotIndex() + 1),
+  zoom: openZoom, zoomPrev: () => zoomStep(-1), zoomNext: () => zoomStep(1), zoomBig: () => zoomTo(!zoom.big),
   clearIds: () => { state.ids = null; renderList(); },
   reset: () => { Object.assign(state, { q: '', cat: 'all', drive: 'all', ids: null }); $('q').value = ''; $('drive').value = 'all'; renderList(); }
 };
