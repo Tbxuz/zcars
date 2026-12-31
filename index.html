@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porównywarka SUV-ów i Kombi CC/XC – Polska, 30.12.2026</title>
-<meta name="description" content="21 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
+<meta name="description" content="23 SUV-y i podniesione kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
 <meta name="theme-color" content="#eef0ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5551'/%3E%3Cpath d='M5 20v-4l5-1 4-5h9l4 6v4z' fill='%23fff'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>
@@ -20,12 +20,14 @@
     --paper: #eef0ee; --panel: #ffffff; --sunk: #e3e7e4; --line: #cfd5d1;
     --ink: #141b1a; --muted: #55605d; --accent: #0f5551; --on-accent: #ffffff;
     --accent-soft: #d8e9e5; --deal: #95430a; --deal-soft: #fbe9d7;
+    --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
   }
   .dark {
     color-scheme: dark;
     --paper: #0f1514; --panel: #18201f; --sunk: #232d2b; --line: #35413e;
     --ink: #e9efed; --muted: #a0adaa; --accent: #6fd0c4; --on-accent: #0a1f1d;
     --accent-soft: #1c3b38; --deal: #f4b36c; --deal-soft: #3a2816;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
   }
   html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
   body { background: var(--paper); color: var(--ink); font-family: Archivo, system-ui, sans-serif; transition: background-color .25s, color .25s; }
@@ -38,6 +40,8 @@
   dialog[open] { animation: rise .24s ease-out; }
   .card-in { animation: rise .3s ease-out both; }
   .bar { transition: width .45s ease-out; }
+  .seg { print-color-adjust: exact; forced-color-adjust: none; }
+  .s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); } .s4 { background: var(--s4); }
   .noscroll { overflow: hidden; }
   summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(180deg); }
@@ -82,7 +86,11 @@
     <button id="theme" type="button" class="btn-line shrink-0" aria-pressed="false">Tryb ciemny</button>
   </div>
   <h1 class="wide mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-4xl">Porównywarka <span class="whitespace-nowrap">SUV-ów</span> i Kombi CC/XC</h1>
-  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">21 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
+  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">23 modele z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button type="button" class="btn-main" data-act="calc">Policz ratę i koszt posiadania</button>
+    <button type="button" class="btn-line" data-act="showSaved" id="savedBtn" hidden></button>
+  </div>
 </header>
 
 <main class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -148,6 +156,7 @@
 <footer class="mx-auto max-w-7xl px-4 sm:px-6 mt-14 text-sm text-muted">
   <div class="border-t border-line pt-6 grid gap-3 max-w-3xl">
     <p>Ceny to widełki ofertowe, a nie transakcyjne. Pozycje oznaczone „szacunek” nie mają pełnego pokrycia w ofertach. Rabaty bywają uzależnione od finansowania lub zakupu na firmę.</p>
+    <p>Raty na kartach to leasing brutto na 48 miesięcy z wpłatą 20%, wykupem 30% i oprocentowaniem 7,5%. Kalkulacja poglądowa – nie stanowi oferty w rozumieniu KC; wymaga potwierdzenia w banku/u partnera.</p>
     <p>Dane techniczne są orientacyjne i dotyczą najczęściej polecanej wersji. Przed zakupem sprawdź je w cenniku producenta. Oceny w skali 1–10 są redakcyjne, a ocena ogólna to średnia pięciu ocen cząstkowych.</p>
     <p>Zdjęcia są materiałami prasowymi producentów i pozostają ich własnością. Autora i źródło podajemy pod galerią każdego auta. Pokazany egzemplarz może różnić się rocznikiem, wersją i wyposażeniem od ofert na rynku.</p>
   </div>
@@ -163,11 +172,13 @@
   </div>
 </div>
 
-<div id="toast" role="status" class="pointer-events-none fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-lg bg-ink text-paper px-4 py-3 text-sm font-medium opacity-0 transition-opacity w-max max-w-[90vw]"></div>
+<div id="toast" role="status" popover="manual" class="pointer-events-none fixed inset-auto m-0 border-0 left-1/2 top-4 z-50 -translate-x-1/2 rounded-lg bg-ink text-paper px-4 py-3 text-sm font-medium opacity-0 transition-opacity w-max max-w-[90vw]"></div>
 
 <dialog id="details" aria-labelledby="dTitle" class="m-auto w-[min(60rem,100vw-1.5rem)] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl bg-panel p-0"></dialog>
 <dialog id="compare" aria-labelledby="cTitle" class="m-auto w-[min(72rem,100vw-1.5rem)] max-h-[92dvh] overflow-hidden rounded-2xl bg-panel p-0"></dialog>
+<dialog id="calc" aria-labelledby="kTitle" class="m-auto w-[min(76rem,100vw-1.5rem)] max-h-[92dvh] overflow-y-auto overscroll-contain rounded-2xl bg-panel p-0"></dialog>
 
+<script src="kalkulator.js"></script>
 <script>
 'use strict';
 
@@ -225,6 +236,21 @@ const VEHICLES = [
     recEngine: '2.5 FHEV, FWD do miasta lub AWD w góry', recTrim: 'ST-Line X lub Active X',
     note: 'Titanium FWD jest od ok. 148 400 zł, ST-Line X zwykle za 168–173 tys. zł, a Active X AWD za ok. 186 500 zł.',
     links: { official: 'https://www.ford.pl/', otomoto: OTO + 'ford/kuga/od-2024', youtube: YT('Ford Kuga 2.5 FHEV recenzja test PL') }
+  },
+  {
+    id: 'zrv', name: 'Honda ZR-V e:HEV', gen: 'I generacja, od 2023', category: 'compact', body: 'suv',
+    priceMin: 154400, priceMax: 174900, condition: 'Nowy 2026', estimated: false,
+    length: 4568, wheelbase: 2657, height: 1613, boot: 380, bootText: '380–390 l ze schowkiem pod podłogą, zależnie od wersji', clearance: 180, clearanceText: '180 mm (z kierowcą)',
+    seats: '5', power: 184, accel: 7.9, fuel: 5.8, fuelText: '5,7–5,8 l WLTP',
+    engines: ['2.0 e:HEV 184 KM (FWD)'],
+    drives: ['hev'], drivetrain: 'Przedni', gearbox: 'e-CVT (i-MMD)',
+    ratings: { comfort: 7, handling: 8, reliability: 9, space: 6, offroad: 4 }, highway: 6, city: 9,
+    desc: 'Kompaktowa hybryda Hondy, która prowadzi się bliżej hatchbacka niż SUV-a.',
+    pros: ['Oszczędny i żwawy układ hybrydowy 184 KM', 'Pewne, lekkie prowadzenie', 'Fizyczne pokrętła klimatyzacji', 'Bez ładowania z gniazdka'],
+    cons: ['Najmniejszy bagażnik w zestawieniu', 'Tylko napęd na przód', 'Uciąg przyczepy z hamulcem to 750 kg'],
+    recEngine: '2.0 e:HEV 184 KM', recTrim: 'Sport lub Advance',
+    note: 'Po rabacie 15 tys. zł Elegance kosztuje 154 400 zł, Sport 163 900 zł, a Advance 174 900 zł. Cennik producenta z października 2026.',
+    links: { official: 'https://www.honda.pl/cars/new/zr-v-hybrid-suv-2026/overview.html', otomoto: OTO + 'honda/zr-v', youtube: YT('Honda ZR-V e:HEV recenzja test PL') }
   },
   {
     id: 'glb', name: 'Mercedes GLB', gen: 'X247, 2019–2025', category: 'compact', body: 'suv',
@@ -316,6 +342,21 @@ const VEHICLES = [
     recEngine: '350h AWD 244 KM', recTrim: 'Prestige AWD',
     note: 'Zarejestrowane auta z 2025 r. w wersji Prestige AWD są dostępne od 219 900 zł. Górna granica widełek to szacunek.',
     links: { official: 'https://www.lexus-polska.pl/new-cars/nx', otomoto: OTO + 'lexus/nx?search%5Bfilter_float_year%3Afrom%5D=2022&search%5Bfilter_enum_fuel_type%5D=hybrid', youtube: YT('Lexus NX 350h recenzja test PL') }
+  },
+  {
+    id: 'crv', name: 'Honda CR-V e:HEV', gen: 'VI generacja, od 2023', category: 'mid', body: 'suv',
+    priceMin: 190000, priceMax: 224900, condition: 'Nowy 2026', estimated: false,
+    length: 4706, wheelbase: 2701, height: 1684, boot: 587, bootText: '579–587 l, do 1651 l po złożeniu kanapy', clearance: 194, clearanceText: '194 mm AWD, 184 mm FWD (z kierowcą)',
+    seats: '5', power: 184, accel: 9.3, fuel: 6.7, fuelText: '6,0 l (FWD), 6,7 l (AWD) WLTP',
+    engines: ['2.0 e:HEV 184 KM (FWD)', '2.0 e:HEV 184 KM (AWD)', '2.0 e:PHEV 184 KM'],
+    drives: ['hev', 'phev'], drivetrain: 'Przedni lub AWD', gearbox: 'e-CVT (i-MMD)',
+    ratings: { comfort: 8, handling: 7, reliability: 9, space: 9, offroad: 6 }, highway: 7, city: 9,
+    desc: 'Rodzinna hybryda z bardzo przestronną kabiną i trwałym, prostym w obsłudze napędem.',
+    pros: ['Dużo miejsca z tyłu i foremny bagażnik', 'Niskie spalanie w mieście', 'Dobra opinia o trwałości napędu', 'Czytelne, fizyczne przyciski'],
+    cons: ['Uciąg przyczepy z hamulcem to 750 kg', 'Silnik głośny przy mocnym przyspieszaniu', 'Droższa od Kugi o podobnym napędzie'],
+    recEngine: '2.0 e:HEV 184 KM AWD', recTrim: 'Elegance AWD',
+    note: 'Elegance FWD kosztuje 190 000 zł. Po rabacie 10 tys. zł Elegance AWD to 204 900 zł, a Advance AWD 224 900 zł. Cennik producenta z października 2026.',
+    links: { official: 'https://www.honda.pl/cars/new/cr-v-hybrid-suv-2026/overview.html', otomoto: OTO + 'honda/cr-v/od-2023', youtube: YT('Honda CR-V e:HEV 2025 recenzja test PL') }
   },
   {
     id: 'outlander', name: 'Mitsubishi Outlander PHEV', gen: 'IV generacja', category: 'mid', body: 'suv',
@@ -564,12 +605,14 @@ const PHOTOS = {
   terramar: { by: 'SEAT/CUPRA', from: 'https://www.seat-cupra-mediacenter.com/', views: 'main side front rear dash seats' },
   tiguan: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/images/albums/tiguan-edition-20-7236', views: 'main side front rear dash seats', labels: { front: 'Przód, wersja R-Line' } },
   kuga: { by: 'Ford', from: 'https://www.mynewsdesk.com/fi/oy-ford-ab/pressreleases/esittelyssae-uusi-ford-kuga-taeydellinen-paketti-uutta-muotoilua-teknologioita-ja-mukavuutta-3297572', views: 'main front rear dash seats boot', labels: { boot: 'Otwarty bagażnik' } },
+  zrv: { by: 'Honda', from: 'https://www.honda.pl/cars/new/zr-v-hybrid-suv/overview.html', views: 'main side front dash back boot', labels: { boot: 'Tył i otwarty bagażnik' } },
   glb: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash back boot', labels: { back: 'Drugi i trzeci rząd siedzeń', boot: 'Bagażnik po złożeniu siedzeń' } },
   xc60: { by: 'Volvo Cars', from: 'https://www.mynewsdesk.com/dk/volvo-car-denmark/pressreleases/volvo-xc60-bliver-nu-mere-intelligent-end-nogensinde-foer-3084270', views: 'main side rear dash', labels: { main: 'Przód, rocznik 2022', dash: 'Konsola środkowa' } },
   x3: { by: 'BMW Group', from: 'https://newsroom.bmwgroup.com/emea/en-ie/the-new-bmw-x3-and-the-new-bmw-x4-en-ie/', views: 'main side front rear dash back' },
   q5: { by: 'AUDI AG', from: 'https://www.audi.com/en/images/album/audi-q5-tfsi-e-until-2025-1837', views: 'main side front rear dash' },
   cx60: { by: 'Mazda', from: 'https://www.mazda.pl/modele/mazda-cx-60/', views: 'main side front rear dash back boot', labels: { back: 'Tylna kanapa (detal)', boot: 'Otwarty bagażnik' } },
   nx: { by: 'Lexus / Toyota', from: 'https://global.toyota/en/album/images/35290949/', views: 'main side front rear dash back boot' },
+  crv: { by: 'Honda', from: 'https://www.honda.pl/cars/new/cr-v-hybrid-suv-2026/overview.html', views: 'main side front rear dash seats boot', labels: { side: 'Bok, wersja PHEV', rear: 'Tył, wersja PHEV', boot: 'Wnętrze bagażnika' } },
   outlander: { by: 'Mitsubishi Motors', from: 'https://press.mitsubishi.pl/', views: 'main side front rear dash', labels: { dash: 'Kierownica i deska rozdzielcza' } },
   tayron: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/tayron-18711', views: 'main side front rear dash back' },
   santafe: { by: 'Hyundai Motor', from: 'https://www.hyundai.news/', views: 'main front rear dash back boot', labels: { main: 'Bok' } },
@@ -587,7 +630,7 @@ const photosOf = v => PHOTOS[v.id].views.split(' ').map(k => ({ src: `img/${v.id
 const thumb = v => `<img src="img/${v.id}/thumb.webp" width="640" height="427" loading="lazy" decoding="async" alt="${v.name}" class="block w-full aspect-3/2 object-cover bg-sunk">`;
 function carousel(v) {
   const ps = photosOf(v), gaps = { side: 'bok', rear: 'tył', dash: 'deska rozdzielcza', back: 'tylna kanapa', boot: 'bagażnik' };
-  if (v.id === 'v60cc') delete gaps.rear; // ujęcie boczne pokazuje też tył
+  if (v.id === 'v60cc' || v.id === 'zrv') delete gaps.rear; // inne ujęcie pokazuje też tył
   if (v.id === 'santafe') delete gaps.side; // zdjęcie główne jest z boku
   const missing = Object.keys(gaps).filter(k => !ps.some(p => p.key === k)).map(k => gaps[k]);
   return `<section aria-roledescription="karuzela" aria-label="Zdjęcia: ${v.name}" class="min-w-0">
@@ -642,7 +685,8 @@ function cardHtml(v, i) {
     </div>
     <dl class="grid grid-cols-3 gap-3 px-5 mt-4">${spec('Długość', nf(v.length) + ' mm')}${spec('Bagażnik', v.boot + ' l')}${spec('Prześwit', v.clearance + ' mm')}</dl>
     <div class="px-5 mt-4">${meter('Ocena ogólna', v.overall, true)}</div>
-    <div class="mt-auto px-5 py-3 flex items-center justify-between gap-3">${cmpBox(v)}<button type="button" class="btn-main" data-details="${v.id}" aria-label="Szczegóły: ${v.name}">Szczegóły</button></div>
+    <div class="mt-auto px-5 pt-4"><button type="button" class="btn-line num w-full" data-act="calc" data-id="${v.id}" title="${QUICK_NOTE}" aria-label="Policz ratę: ${v.name}, leasing ok. ${money(quickPay(v))} brutto miesięcznie">Leasing ok. ${money(quickPay(v))}/mies. <span class="text-accent underline underline-offset-4">Policz</span></button></div>
+    <div class="px-5 py-3 flex items-center justify-between gap-3">${cmpBox(v)}<button type="button" class="btn-main" data-details="${v.id}" aria-label="Szczegóły: ${v.name}">Szczegóły</button></div>
     <div class="flex border-t border-line divide-x divide-line">${linkBar(v)}</div>
   </article>`;
 }
@@ -714,6 +758,12 @@ document.querySelectorAll('dialog').forEach(d => {
 });
 const closeBtn = '<button type="button" class="btn-line shrink-0" data-act="close">Zamknij</button>';
 
+function rateTeaser(v) {
+  const r = compute(defaultsFor(v.id)), box = (t, l, n) => `<div class="min-w-0"><p class="text-sm font-semibold">${t}</p><p class="text-xs text-muted">${l}</p><p class="num mt-1 text-xl font-bold whitespace-nowrap">${money(n)}</p></div>`;
+  return `<section class="rounded-xl bg-asoft p-5" aria-label="Rata i koszt posiadania"><h3 class="font-bold">Rata miesięczna, leasing brutto</h3>
+    <div class="mt-3 grid grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-4 items-end">${box(r.f.tag, r.f.a.label, r.payA)}${box('Benchmark używany', r.f.b.label, r.payB)}<button type="button" class="btn-main col-span-2 lg:col-span-1" data-act="calc" data-id="${v.id}">Policz ratę i TCO</button></div>
+    <p class="mt-3 text-xs text-muted">${QUICK_NOTE} Dla używanego ${pct(BASE.rLeasingB)}.</p></section>`;
+}
 function openDetails(id) {
   const v = byId(id), row = (l, t) => `<div class="grid grid-cols-[8.5rem_1fr] gap-3 py-2 border-b border-line text-sm"><dt class="text-muted">${l}</dt><dd class="num font-medium">${t}</dd></div>`;
   const li = (arr, sign, cls) => arr.map(t => `<li class="flex gap-2"><span class="${cls} font-bold" aria-hidden="true">${sign}</span><span>${t}</span></li>`).join('');
@@ -726,6 +776,7 @@ function openDetails(id) {
         ${carousel(v)}
         <div><p class="num text-2xl font-bold">${priceText(v)}${estTag(v)}</p><p class="text-sm text-muted">${v.condition}</p><p class="mt-3">${v.desc}</p><div class="mt-2">${cmpBox(v)}</div></div>
       </div>
+      ${rateTeaser(v)}
       <div class="grid gap-3 sm:grid-cols-3">
         ${ext(v.links.official, 'Strona producenta', 'btn-line min-h-13', `${v.name}: strona producenta (nowa karta)`)}
         ${ext(v.links.otomoto, 'Oferty na OtoMoto', 'btn-main min-h-13', `${v.name}: oferty na OtoMoto (nowa karta)`)}
@@ -752,6 +803,7 @@ function openDetails(id) {
 const ROWS = [
   { l: 'Cena od', g: v => v.priceMin, f: v => zl(v.priceMin), best: 'min' },
   { l: 'Cena do', g: v => v.priceMax, f: v => zl(v.priceMax) + (v.priceOpen ? '+' : ''), best: 'min' },
+  { l: 'Rata leasingu', hint: 'poglądowa, brutto', g: v => Math.round(quickPay(v)), f: v => money(quickPay(v)), best: 'min' },
   { l: 'Stan', f: v => v.condition },
   { l: 'Ocena ogólna', g: v => v.overall, f: v => dec(v.overall) + '/10', best: 'max' },
   ...Object.entries(RATINGS).map(([k, l]) => ({ l, g: v => v.ratings[k], f: v => v.ratings[k] + '/10', best: 'max' })),
@@ -793,7 +845,9 @@ function openCompare() {
 /* ---------- Porównanie: zaznaczanie ---------- */
 let toastTimer;
 function toast(msg) {
-  $('toast').textContent = msg; $('toast').style.opacity = 1;
+  const t = $('toast');
+  if (t.showPopover) { if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); } // nad otwartym oknem
+  t.textContent = msg; t.style.opacity = 1;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').style.opacity = 0; }, 2600);
 }
 function syncCompare() {
@@ -865,6 +919,9 @@ $('wizApply').addEventListener('click', () => {
   renderList(); $('listH').scrollIntoView();
 });
 
+</script>
+<script src="kalkulator-ui.js"></script>
+<script>
 /* ---------- Start ---------- */
 paintTheme(); renderDeals(); buildWizard(); renderWizard(); renderList(); syncCompare();
 </script>
