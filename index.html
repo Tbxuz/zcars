@@ -157,7 +157,7 @@
   <div class="border-t border-line pt-6 grid gap-3 max-w-3xl">
     <p>Ceny to widełki ofertowe, a nie transakcyjne. Pozycje oznaczone „szacunek” nie mają pełnego pokrycia w ofertach. Rabaty bywają uzależnione od finansowania lub zakupu na firmę.</p>
     <p>Raty na kartach to leasing brutto na 48 miesięcy z wpłatą 20%, wykupem 30% i oprocentowaniem 7,5%. Kalkulacja poglądowa – nie stanowi oferty w rozumieniu KC; wymaga potwierdzenia w banku/u partnera.</p>
-    <p>Dane techniczne są orientacyjne i dotyczą najczęściej polecanej wersji. Przed zakupem sprawdź je w cenniku producenta. Oceny w skali 1–10 są redakcyjne, a ocena ogólna to średnia pięciu ocen cząstkowych.</p>
+    <p>Dane techniczne są orientacyjne i dotyczą najczęściej polecanej wersji. Zasięg liczymy z pojemności zbiornika i typowego spalania, do całkowitego opróżnienia. Przed zakupem sprawdź je w cenniku producenta. Oceny w skali 1–10 są redakcyjne, a ocena ogólna to średnia pięciu ocen cząstkowych.</p>
     <p>Zdjęcia są materiałami prasowymi producentów i pozostają ich własnością. Autora i źródło podajemy pod galerią każdego auta. Pokazany egzemplarz może różnić się rocznikiem, wersją i wyposażeniem od ofert na rynku.</p>
   </div>
 </footer>
@@ -187,7 +187,8 @@ const OTO = 'https://www.otomoto.pl/osobowe/';
 const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q).replace(/%20/g, '+');
 
 /* ---------- Baza danych ----------
-   Wymiary w mm, bagażnik w l, fuel = typowe spalanie mieszane polecanej wersji (l/100 km).
+   Wymiary w mm, bagażnik w l, fuel = typowe spalanie mieszane (l/100 km),
+   tank = pojemność zbiornika (l) wersji z tankFor, tej samej, której dotyczy fuel.
    ratings: komfort, prowadzenie, niezawodność, przestrzeń, teren/uniwersalność (1–10).
    highway / city: przydatność w trasie i niski koszt w mieście – używane przez kreator. */
 const VEHICLES = [
@@ -195,7 +196,7 @@ const VEHICLES = [
     id: 'terramar', name: 'Cupra Terramar', gen: 'I generacja, od 2024', category: 'compact', body: 'suv',
     priceMin: 144900, priceMax: 204900, condition: 'Demo i nowy 2026', estimated: false,
     length: 4519, wheelbase: 2681, height: 1584, boot: 508, bootText: '508 l (przesuwana kanapa; PHEV mniej)', clearance: 180, clearanceText: 'ok. 180 mm',
-    seats: '5', power: 265, accel: 5.9, fuel: 8.4, fuelText: '6,0–6,5 l (1.5 eTSI), ok. 8,4 l (VZ 265 KM)',
+    seats: '5', power: 265, accel: 5.9, fuel: 8.4, fuelText: '6,0–6,5 l (1.5 eTSI), ok. 8,4 l (VZ 265 KM)', tank: 60, tankText: '60 l (VZ 4Drive), 45 l (PHEV)', tankFor: 'VZ 265 KM',
     engines: ['1.5 eTSI MHEV 150 KM', '2.0 TSI 4Drive 204 KM', '2.0 TSI VZ 4Drive 265 KM', '1.5 e-Hybrid PHEV 204 / 272 KM'],
     drives: ['benzyna', 'phev'], drivetrain: 'Przedni lub 4Drive', gearbox: 'DSG 7 (PHEV: DSG 6)',
     ratings: { comfort: 7, handling: 9, reliability: 7, space: 7, offroad: 6 }, highway: 7, city: 6,
@@ -211,7 +212,7 @@ const VEHICLES = [
     id: 'tiguan', name: 'VW Tiguan', gen: 'III generacja, od 2024', category: 'compact', body: 'suv',
     priceMin: 119900, priceMax: 215000, condition: 'Nowy 2026', estimated: true,
     length: 4539, wheelbase: 2676, height: 1660, boot: 652, bootText: '652–1650 l', clearance: 190, clearanceText: 'ok. 190 mm',
-    seats: '5', power: 150, accel: 9.1, fuel: 6.2, fuelText: '6,0–6,4 l (1.5 eTSI), 5,3–6,0 l (TDI), 7,5–8,2 l (TSI 4Motion)',
+    seats: '5', power: 150, accel: 9.1, fuel: 6.2, fuelText: '6,0–6,4 l (1.5 eTSI), 5,3–6,0 l (TDI), 7,5–8,2 l (TSI 4Motion)', tank: 55, tankText: '55 l (1.5 eTSI)', tankFor: '1.5 eTSI',
     engines: ['1.5 eTSI MHEV 130 / 150 KM', '2.0 TSI 4Motion 204 / 265 KM', '2.0 TDI 150 KM', '2.0 TDI 4Motion 193 KM', '1.5 eHybrid PHEV 204 / 272 KM'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Przedni lub 4Motion', gearbox: 'DSG 7 (PHEV: DSG 6)',
     ratings: { comfort: 8, handling: 8, reliability: 7, space: 8, offroad: 7 }, highway: 8, city: 7,
@@ -226,7 +227,7 @@ const VEHICLES = [
     id: 'kuga', name: 'Ford Kuga 2.5 FHEV', gen: 'III generacja po liftingu', category: 'compact', body: 'suv',
     priceMin: 148400, priceMax: 186500, condition: 'Nowy 2026', estimated: false,
     length: 4604, wheelbase: 2711, height: 1681, boot: 412, bootText: 'ok. 412 l (więcej po przesunięciu kanapy)', clearance: 185, clearanceText: 'ok. 185 mm',
-    seats: '5', power: 180, accel: 9.1, fuel: 5.4, fuelText: '5,3–5,8 l, w mieście często ok. 5 l',
+    seats: '5', power: 180, accel: 9.1, fuel: 5.4, fuelText: '5,3–5,8 l, w mieście często ok. 5 l', tank: 54, tankText: '54 l (FHEV), 45 l (PHEV)', tankFor: '2.5 FHEV',
     engines: ['2.5 FHEV 180–190 KM (FWD)', '2.5 FHEV 180–190 KM (AWD)', '2.5 PHEV 243 KM'],
     drives: ['hev', 'phev'], drivetrain: 'Przedni lub AWD', gearbox: 'e-CVT',
     ratings: { comfort: 7, handling: 8, reliability: 8, space: 7, offroad: 6 }, highway: 6, city: 10,
@@ -241,7 +242,7 @@ const VEHICLES = [
     id: 'zrv', name: 'Honda ZR-V e:HEV', gen: 'I generacja, od 2023', category: 'compact', body: 'suv',
     priceMin: 154400, priceMax: 174900, condition: 'Nowy 2026', estimated: false,
     length: 4568, wheelbase: 2657, height: 1613, boot: 380, bootText: '380–390 l ze schowkiem pod podłogą, zależnie od wersji', clearance: 180, clearanceText: '180 mm (z kierowcą)',
-    seats: '5', power: 184, accel: 7.9, fuel: 5.8, fuelText: '5,7–5,8 l WLTP',
+    seats: '5', power: 184, accel: 7.9, fuel: 5.8, fuelText: '5,7–5,8 l WLTP', tank: 57, tankText: '57 l', tankFor: '2.0 e:HEV',
     engines: ['2.0 e:HEV 184 KM (FWD)'],
     drives: ['hev'], drivetrain: 'Przedni', gearbox: 'e-CVT (i-MMD)',
     ratings: { comfort: 7, handling: 8, reliability: 9, space: 6, offroad: 4 }, highway: 6, city: 9,
@@ -256,7 +257,7 @@ const VEHICLES = [
     id: 'glb', name: 'Mercedes GLB', gen: 'X247, 2019–2025', category: 'compact', body: 'suv',
     priceMin: 119900, priceMax: 224500, condition: 'Używany i nowy', estimated: false,
     length: 4634, wheelbase: 2829, height: 1659, boot: 570, bootText: '570–1805 l (5 miejsc)', clearance: 200, clearanceText: 'ok. 200 mm',
-    seats: '5 lub 7', power: 190, accel: 7.6, fuel: 6.0, fuelText: '5,6–6,2 l (220d), 7,5–8,2 l (benzyna)',
+    seats: '5 lub 7', power: 190, accel: 7.6, fuel: 6.0, fuelText: '5,6–6,2 l (220d), 7,5–8,2 l (benzyna)', tank: 60, tankText: '60 l (4MATIC)', tankFor: '220d',
     engines: ['GLB 200 1.3 163 KM', 'GLB 220 / 250 4MATIC 2.0 190 / 224 KM', 'GLB 200d 150 KM', 'GLB 220d 4MATIC 190 KM', 'AMG GLB 35 306 KM'],
     drives: ['benzyna', 'diesel'], drivetrain: 'Przedni lub 4MATIC', gearbox: 'DCT 7 / 8',
     ratings: { comfort: 7, handling: 7, reliability: 7, space: 9, offroad: 7 }, highway: 7, city: 7,
@@ -271,7 +272,7 @@ const VEHICLES = [
     id: 'xc60', name: 'Volvo XC60', gen: 'II generacja, lifting 2025', category: 'mid', body: 'suv',
     priceMin: 253500, priceMax: 339400, condition: 'Nowy 2026', estimated: false,
     length: 4708, wheelbase: 2865, height: 1658, boot: 483, bootText: '483 l (T8: 468 l)', clearance: 210, clearanceText: 'ok. 210 mm',
-    seats: '5', power: 250, accel: 6.9, fuel: 7.8, fuelText: '7,5–8,2 l (B5), T8 po rozładowaniu ok. 8 l',
+    seats: '5', power: 250, accel: 6.9, fuel: 7.8, fuelText: '7,5–8,2 l (B5), T8 po rozładowaniu ok. 8 l', tank: 71, tankText: '71 l', tankFor: 'B5 AWD',
     engines: ['B5 AWD MHEV 250 KM', 'T6 AWD PHEV 350 KM', 'T8 AWD PHEV 455 KM'],
     drives: ['benzyna', 'phev'], drivetrain: 'AWD', gearbox: 'Automat 8',
     ratings: { comfort: 9, handling: 7, reliability: 8, space: 7, offroad: 7 }, highway: 9, city: 6,
@@ -287,7 +288,7 @@ const VEHICLES = [
     id: 'x3', name: 'BMW X3', gen: 'G01 LCI, 2022–2024', category: 'mid', body: 'suv',
     priceMin: 179900, priceMax: 199000, condition: 'Używany', estimated: false, priceOpen: true,
     length: 4708, wheelbase: 2864, height: 1676, boot: 550, bootText: '550–1600 l', clearance: 204, clearanceText: '204 mm',
-    seats: '5', power: 245, accel: 6.6, fuel: 7.9, fuelText: '7,6–8,5 l (30i), 5,9–6,5 l (20d)',
+    seats: '5', power: 245, accel: 6.6, fuel: 7.9, fuelText: '7,6–8,5 l (30i), 5,9–6,5 l (20d)', tank: 65, tankText: '65 l (30i), ok. 60 l (20d)', tankFor: 'xDrive30i',
     engines: ['xDrive20i 184 KM', 'xDrive30i B48 245 KM', 'xDrive20d B47 190 KM', 'xDrive30d B57 286 KM', 'xDrive30e PHEV 292 KM'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'xDrive', gearbox: 'ZF 8HP',
     ratings: { comfort: 8, handling: 9, reliability: 8, space: 8, offroad: 7 }, highway: 9, city: 6,
@@ -302,7 +303,7 @@ const VEHICLES = [
     id: 'q5', name: 'Audi Q5', gen: 'FY po liftingu, 2021–2024', category: 'mid', body: 'suv',
     priceMin: 130000, priceMax: 178000, condition: 'Używany', estimated: false,
     length: 4682, wheelbase: 2819, height: 1662, boot: 520, bootText: '520–1520 l', clearance: 200, clearanceText: 'ok. 200 mm, więcej z pneumatyką',
-    seats: '5', power: 265, accel: 6.1, fuel: 8.0, fuelText: '7,8–8,6 l (45 TFSI), 6,0–6,6 l (40 TDI)',
+    seats: '5', power: 265, accel: 6.1, fuel: 8.0, fuelText: '7,8–8,6 l (45 TFSI), 6,0–6,6 l (40 TDI)', tank: 70, tankText: '70 l (45 TFSI), 65 l (40 TDI)', tankFor: '45 TFSI',
     engines: ['40 TDI quattro 204 KM', '45 TFSI quattro 265 KM', '50 TDI quattro 286 KM', '50 / 55 TFSI e PHEV 299 / 367 KM'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'quattro', gearbox: 'S tronic 7 (50 TDI: Tiptronic 8)',
     ratings: { comfort: 9, handling: 8, reliability: 7, space: 7, offroad: 7 }, highway: 9, city: 6,
@@ -317,7 +318,7 @@ const VEHICLES = [
     id: 'cx60', name: 'Mazda CX-60', gen: '3.3 e-Skyactiv D AWD', category: 'mid', body: 'suv',
     priceMin: 197900, priceMax: 234900, condition: 'Używany 2025', estimated: false,
     length: 4745, wheelbase: 2870, height: 1680, boot: 570, bootText: '570–1726 l', clearance: 175, clearanceText: 'ok. 175 mm',
-    seats: '5', power: 254, accel: 7.4, fuel: 5.9, fuelText: '5,4 l WLTP, realnie 5,5–6,5 l',
+    seats: '5', power: 254, accel: 7.4, fuel: 5.9, fuelText: '5,4 l WLTP, realnie 5,5–6,5 l', tank: 58, tankText: '58 l (diesel), 50 l (PHEV)', tankFor: '3.3 diesel',
     engines: ['3.3 e-Skyactiv D MHEV 200 KM (RWD)', '3.3 e-Skyactiv D MHEV 254 KM (AWD)', '2.5 e-Skyactiv PHEV 327 KM'],
     drives: ['diesel', 'phev'], drivetrain: 'AWD z priorytetem tylnej osi', gearbox: 'Automat 8 ze sprzęgłem wielopłytkowym',
     ratings: { comfort: 7, handling: 8, reliability: 7, space: 8, offroad: 7 }, highway: 9, city: 6,
@@ -332,7 +333,7 @@ const VEHICLES = [
     id: 'nx', name: 'Lexus NX 350h AWD', gen: 'II generacja, od 2021', category: 'mid', body: 'suv',
     priceMin: 219900, priceMax: 249900, condition: 'Nowy / zarejestrowany 2025', estimated: true,
     length: 4660, wheelbase: 2690, height: 1660, boot: 545, bootText: '545 l', clearance: 195, clearanceText: 'ok. 195 mm',
-    seats: '5', power: 244, accel: 7.7, fuel: 6.2, fuelText: '5,9–6,5 l, w mieście ok. 5,5 l',
+    seats: '5', power: 244, accel: 7.7, fuel: 6.2, fuelText: '5,9–6,5 l, w mieście ok. 5,5 l', tank: 55, tankText: '55 l', tankFor: '350h AWD',
     engines: ['2.5 HEV 350h 244 KM', '2.5 PHEV 450h+ 309 KM'],
     drives: ['hev', 'phev'], drivetrain: 'AWD (E-Four)', gearbox: 'e-CVT',
     ratings: { comfort: 8, handling: 7, reliability: 10, space: 7, offroad: 6 }, highway: 7, city: 9,
@@ -347,7 +348,7 @@ const VEHICLES = [
     id: 'crv', name: 'Honda CR-V e:HEV', gen: 'VI generacja, od 2023', category: 'mid', body: 'suv',
     priceMin: 190000, priceMax: 224900, condition: 'Nowy 2026', estimated: false,
     length: 4706, wheelbase: 2701, height: 1684, boot: 587, bootText: '579–587 l, do 1651 l po złożeniu kanapy', clearance: 194, clearanceText: '194 mm AWD, 184 mm FWD (z kierowcą)',
-    seats: '5', power: 184, accel: 9.3, fuel: 6.7, fuelText: '6,0 l (FWD), 6,7 l (AWD) WLTP',
+    seats: '5', power: 184, accel: 9.3, fuel: 6.7, fuelText: '6,0 l (FWD), 6,7 l (AWD) WLTP', tank: 57, tankText: '57 l', tankFor: '2.0 e:HEV AWD',
     engines: ['2.0 e:HEV 184 KM (FWD)', '2.0 e:HEV 184 KM (AWD)', '2.0 e:PHEV 184 KM'],
     drives: ['hev', 'phev'], drivetrain: 'Przedni lub AWD', gearbox: 'e-CVT (i-MMD)',
     ratings: { comfort: 8, handling: 7, reliability: 9, space: 9, offroad: 6 }, highway: 7, city: 9,
@@ -362,7 +363,7 @@ const VEHICLES = [
     id: 'outlander', name: 'Mitsubishi Outlander PHEV', gen: 'IV generacja', category: 'mid', body: 'suv',
     priceMin: 209900, priceMax: 235000, condition: 'Nowy / demo 2026', estimated: false,
     length: 4719, wheelbase: 2704, height: 1750, boot: 498, bootText: '498–1404 l', clearance: 200, clearanceText: 'ok. 200 mm',
-    seats: '5', power: 306, accel: 7.9, fuel: 7.2, fuelText: '7,0–7,8 l po rozładowaniu baterii, do 86 km na prądzie (WLTP)',
+    seats: '5', power: 306, accel: 7.9, fuel: 7.2, fuelText: '7,0–7,8 l po rozładowaniu baterii, do 86 km na prądzie (WLTP)', tank: 53, tankText: '53 l', tankFor: 'po rozładowaniu baterii',
     engines: ['2.4 PHEV 306 KM S-AWC'],
     drives: ['phev'], drivetrain: 'S-AWC, dwa silniki elektryczne', gearbox: 'Przekładnia jednobiegowa (napęd hybrydowy)',
     ratings: { comfort: 8, handling: 7, reliability: 8, space: 8, offroad: 8 }, highway: 6, city: 9,
@@ -377,7 +378,7 @@ const VEHICLES = [
     id: 'tayron', name: 'VW Tayron', gen: 'I generacja, od 2025', category: 'mid', body: 'suv',
     priceMin: 153900, priceMax: 212500, condition: 'Nowy 2026', estimated: false,
     length: 4792, wheelbase: 2789, height: 1668, boot: 885, bootText: '885 l (5 miejsc), 850 l (7 miejsc, złożony 3. rząd)', clearance: 190, clearanceText: 'ok. 190 mm',
-    seats: '5 lub 7', power: 204, accel: 7.7, fuel: 8.0, fuelText: '6,3–6,8 l (1.5 eTSI), 7,8–8,4 l (2.0 TSI), 5,8–6,4 l (TDI)',
+    seats: '5 lub 7', power: 204, accel: 7.7, fuel: 8.0, fuelText: '6,3–6,8 l (1.5 eTSI), 7,8–8,4 l (2.0 TSI), 5,8–6,4 l (TDI)', tank: 58, tankText: '58 l (2.0 TSI)', tankFor: '2.0 TSI',
     engines: ['1.5 eTSI MHEV 150 KM', '2.0 TSI 4Motion 204 / 265 KM', '2.0 TDI 150 KM', '2.0 TDI 4Motion 193 KM', '1.5 eHybrid PHEV 204 / 272 KM'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Przedni lub 4Motion', gearbox: 'DSG 7 (PHEV: DSG 6)',
     ratings: { comfort: 8, handling: 7, reliability: 7, space: 10, offroad: 7 }, highway: 8, city: 6,
@@ -393,7 +394,7 @@ const VEHICLES = [
     id: 'santafe', name: 'Hyundai Santa Fe', gen: 'MX5, od 2024', category: 'large', body: 'suv',
     priceMin: 208650, priceMax: 248665, condition: 'Nowy 2026', estimated: false,
     length: 4830, wheelbase: 2815, height: 1720, boot: 711, bootText: '711 l (5 miejsc), 628 l (7 miejsc, złożony 3. rząd)', clearance: 177, clearanceText: '177 mm',
-    seats: '5, 6 lub 7', power: 239, accel: 9.2, fuel: 7.2, fuelText: '6,8–7,2 l WLTP (HEV AWD)',
+    seats: '5, 6 lub 7', power: 239, accel: 9.2, fuel: 7.2, fuelText: '6,8–7,2 l WLTP (HEV AWD)', tank: 67, tankText: '67 l (HEV)', tankFor: '1.6 HEV',
     engines: ['1.6 T-GDI HEV 239 KM (2WD / 4WD)', '1.6 T-GDI PHEV 4WD 253–288 KM zależnie od rocznika'],
     drives: ['hev', 'phev'], drivetrain: '2WD lub 4WD', gearbox: 'Automat 6',
     ratings: { comfort: 8, handling: 6, reliability: 8, space: 10, offroad: 7 }, highway: 7, city: 7,
@@ -409,7 +410,7 @@ const VEHICLES = [
     id: 'gle', name: 'Mercedes GLE', gen: 'W167, od 2019', category: 'large', body: 'suv',
     priceMin: 219900, priceMax: 465000, condition: 'Używany i nowy', estimated: true,
     length: 4924, wheelbase: 2995, height: 1797, boot: 630, bootText: '630–2055 l', clearance: 200, clearanceText: 'ok. 200 mm, więcej z Airmatic',
-    seats: '5 lub 7', power: 330, accel: 5.7, fuel: 7.8, fuelText: '7,0–7,5 l (300d), 7,5–8,3 l (400d / 450d), 9,5–10,5 l (450)',
+    seats: '5 lub 7', power: 330, accel: 5.7, fuel: 7.8, fuelText: '7,0–7,5 l (300d), 7,5–8,3 l (400d / 450d), 9,5–10,5 l (450)', tank: 85, tankText: '85 l (400d), zdarzają się auta z mniejszym', tankFor: '400d',
     engines: ['300d 4MATIC 245–269 KM', '400d 4MATIC 330 KM', '450d 4MATIC 367 KM', '450 4MATIC 367–381 KM', '350de / 400e PHEV'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: '4MATIC', gearbox: '9G-TRONIC',
     ratings: { comfort: 10, handling: 7, reliability: 7, space: 9, offroad: 8 }, highway: 10, city: 4,
@@ -424,7 +425,7 @@ const VEHICLES = [
     id: 'touareg', name: 'VW Touareg', gen: 'III generacja, od 2018', category: 'large', body: 'suv',
     priceMin: 149900, priceMax: 344900, condition: 'Używany 2021–2023', estimated: false,
     length: 4902, wheelbase: 2899, height: 1717, boot: 810, bootText: '810–1800 l', clearance: 215, clearanceText: 'ok. 215 mm, więcej z pneumatyką',
-    seats: '5', power: 286, accel: 6.4, fuel: 7.8, fuelText: '7,3–8,3 l (V6 TDI)',
+    seats: '5', power: 286, accel: 6.4, fuel: 7.8, fuelText: '7,3–8,3 l (V6 TDI)', tank: 75, tankText: '75 l, opcjonalnie 90 l', tankFor: '3.0 V6 TDI',
     engines: ['3.0 V6 TDI 231 KM', '3.0 V6 TDI 286 KM', '3.0 V6 TSI 340 KM', '3.0 eHybrid PHEV 381 / 462 KM'],
     drives: ['diesel', 'benzyna', 'phev'], drivetrain: '4Motion (Torsen)', gearbox: 'ZF 8HP',
     ratings: { comfort: 9, handling: 8, reliability: 8, space: 9, offroad: 8 }, highway: 10, city: 4,
@@ -439,7 +440,7 @@ const VEHICLES = [
     id: 'grandcherokee', name: 'Jeep Grand Cherokee', gen: 'WK2 3.6 V6 / WL 4xe', category: 'large', body: 'suv',
     priceMin: 96000, priceMax: 299900, condition: 'Używany', estimated: true,
     length: 4828, wheelbase: 2915, height: 1792, boot: 782, bootText: '782 l do dachu (WK2)', clearance: 218, clearanceText: '218 mm, do ok. 270 mm z Quadra-Lift',
-    seats: '5', power: 286, accel: 8.3, fuel: 11.5, fuelText: '11–13 l (3.6 V6), 4xe po rozładowaniu ok. 10–11 l',
+    seats: '5', power: 286, accel: 8.3, fuel: 11.5, fuelText: '11–13 l (3.6 V6), 4xe po rozładowaniu ok. 10–11 l', tank: 93, tankText: '93 l (3.6 V6), 72 l (4xe)', tankFor: '3.6 V6',
     engines: ['WK2 3.6 V6 Pentastar 286 KM', 'WK2 3.0 CRD 250 KM', 'WL 2.0 4xe PHEV 380 KM'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Quadra-Trac II / Quadra-Drive II z reduktorem', gearbox: 'Automat 8',
     ratings: { comfort: 8, handling: 6, reliability: 7, space: 8, offroad: 10 }, highway: 7, city: 2,
@@ -454,7 +455,7 @@ const VEHICLES = [
     id: 'v90cc', name: 'Volvo V90 Cross Country', gen: '2017–2025', category: 'wagon', body: 'kombi',
     priceMin: 164900, priceMax: 239900, condition: 'Używany / wyprzedaż', estimated: false,
     length: 4960, wheelbase: 2941, height: 1543, boot: 551, bootText: '551–1517 l', clearance: 210, clearanceText: '210 mm',
-    seats: '5', power: 235, accel: 7.5, fuel: 6.5, fuelText: '6,2–7,0 l (diesel), 8,0–9,0 l (B5 / B6)',
+    seats: '5', power: 235, accel: 7.5, fuel: 6.5, fuelText: '6,2–7,0 l (diesel), 8,0–9,0 l (B5 / B6)', tank: 71, tankText: '71 l (B5 diesel), 60 l w starszych rocznikach', tankFor: 'B5 diesel',
     engines: ['B5 AWD benzyna MHEV 250 KM', 'B6 AWD benzyna MHEV 300 KM', 'D5 AWD diesel 235 KM', 'B5 AWD diesel MHEV 235 KM'],
     drives: ['benzyna', 'diesel'], drivetrain: 'AWD', gearbox: 'Automat 8',
     ratings: { comfort: 10, handling: 7, reliability: 8, space: 8, offroad: 7 }, highway: 10, city: 5,
@@ -469,7 +470,7 @@ const VEHICLES = [
     id: 'v60cc', name: 'Volvo V60 Cross Country', gen: 'II generacja, od 2018', category: 'wagon', body: 'kombi',
     priceMin: 99900, priceMax: 189900, condition: 'Używany 2022–2024', estimated: false,
     length: 4787, wheelbase: 2875, height: 1499, boot: 519, bootText: '519–1441 l', clearance: 197, clearanceText: '197 mm',
-    seats: '5', power: 250, accel: 6.9, fuel: 7.4, fuelText: '7,2–8,0 l (B5), 5,8–6,4 l (B4 diesel)',
+    seats: '5', power: 250, accel: 6.9, fuel: 7.4, fuelText: '7,2–8,0 l (B5), 5,8–6,4 l (B4 diesel)', tank: 60, tankText: 'ok. 60 l', tankFor: 'B5 AWD',
     engines: ['B5 AWD benzyna MHEV 250 KM', 'B4 AWD diesel MHEV 197 KM', 'D4 AWD diesel 190 KM'],
     drives: ['benzyna', 'diesel'], drivetrain: 'AWD', gearbox: 'Automat 8',
     ratings: { comfort: 8, handling: 8, reliability: 8, space: 7, offroad: 7 }, highway: 9, city: 6,
@@ -484,7 +485,7 @@ const VEHICLES = [
     id: 'allroad', name: 'Audi A6 Allroad', gen: 'C8, 2019–2025', category: 'wagon', body: 'kombi',
     priceMin: 169999, priceMax: 299900, condition: 'Używany 2021–2023', estimated: false,
     length: 4951, wheelbase: 2925, height: 1497, boot: 565, bootText: '565–1680 l', clearance: 184, clearanceText: '139–184 mm (pneumatyka)',
-    seats: '5', power: 286, accel: 5.9, fuel: 7.0, fuelText: '6,6–7,5 l (V6 TDI), 8,5–9,5 l (55 TFSI)',
+    seats: '5', power: 286, accel: 5.9, fuel: 7.0, fuelText: '6,6–7,5 l (V6 TDI), 8,5–9,5 l (55 TFSI)', tank: 63, tankText: '63 l, opcjonalnie 73 l', tankFor: '50 TDI',
     engines: ['40 TDI quattro 204 KM', '45 TDI quattro 3.0 V6 245 KM', '50 TDI quattro 3.0 V6 286 KM', '55 TFSI quattro 3.0 V6 340 KM'],
     drives: ['diesel', 'benzyna'], drivetrain: 'quattro', gearbox: 'Tiptronic 8 (V6 TDI), S tronic 7 (pozostałe)',
     ratings: { comfort: 10, handling: 8, reliability: 7, space: 8, offroad: 7 }, highway: 10, city: 5,
@@ -499,7 +500,7 @@ const VEHICLES = [
     id: 'allterrain', name: 'Mercedes Klasy E All-Terrain', gen: 'S213 i S214', category: 'wagon', body: 'kombi',
     priceMin: 139900, priceMax: 325500, condition: 'Używany i nowy', estimated: false,
     length: 4947, wheelbase: 2939, height: 1497, boot: 640, bootText: '640–1820 l (S213), 615 l (S214)', clearance: 156, clearanceText: 'ok. 121–156 mm (S213, pneumatyka)',
-    seats: '5', power: 194, accel: 8.0, fuel: 6.3, fuelText: '5,8–6,5 l (220d), 6,5–7,3 l (300d / 400d / 450d)',
+    seats: '5', power: 194, accel: 8.0, fuel: 6.3, fuelText: '5,8–6,5 l (220d), 6,5–7,3 l (300d / 400d / 450d)', tank: 66, tankText: '66 l (220d S214), 50 l w części wersji S213', tankFor: '220d S214',
     engines: ['220d 4MATIC 194–197 KM', '300d 4MATIC 265 KM', '400d 4MATIC 330 KM (S213)', '450d 4MATIC 367 KM (S214)', 'E 450 4MATIC 367–381 KM', '300de PHEV 4MATIC (S214)'],
     drives: ['diesel', 'benzyna', 'phev'], drivetrain: '4MATIC', gearbox: '9G-TRONIC',
     ratings: { comfort: 10, handling: 8, reliability: 8, space: 9, offroad: 6 }, highway: 10, city: 5,
@@ -514,7 +515,7 @@ const VEHICLES = [
     id: 'outback', name: 'Subaru Outback', gen: 'VI generacja, 2.5i CVT', category: 'wagon', body: 'kombi',
     priceMin: 149000, priceMax: 212900, condition: 'Używany 2022–2024', estimated: false,
     length: 4870, wheelbase: 2745, height: 1675, boot: 561, bootText: '561–1822 l', clearance: 213, clearanceText: '213 mm',
-    seats: '5', power: 169, accel: 10.2, fuel: 8.6, fuelText: '8,0–9,0 l',
+    seats: '5', power: 169, accel: 10.2, fuel: 8.6, fuelText: '8,0–9,0 l', tank: 63, tankText: '63 l', tankFor: '2.5i',
     engines: ['2.5i boxer 169 KM'],
     drives: ['benzyna'], drivetrain: 'Stały Symmetrical AWD', gearbox: 'CVT Lineartronic',
     ratings: { comfort: 8, handling: 7, reliability: 9, space: 9, offroad: 9 }, highway: 7, city: 5,
@@ -529,7 +530,7 @@ const VEHICLES = [
     id: 'superb', name: 'Skoda Superb Scout / VW Passat Alltrack', gen: 'Superb III i Passat B8', category: 'wagon', body: 'kombi',
     priceMin: 105000, priceMax: 159900, condition: 'Używany 2020–2022', estimated: false,
     length: 4862, wheelbase: 2836, height: 1492, boot: 660, bootText: '660–1950 l (Superb), 639 l (Passat)', clearance: 164, clearanceText: 'ok. 164 mm (Superb), ok. 174 mm (Passat)',
-    seats: '5', power: 200, accel: 7.6, fuel: 6.2, fuelText: '5,8–6,6 l (TDI), 8,5–9,5 l (TSI)',
+    seats: '5', power: 200, accel: 7.6, fuel: 6.2, fuelText: '5,8–6,6 l (TDI), 8,5–9,5 l (TSI)', tank: 66, tankText: '66 l (Superb Scout)', tankFor: '2.0 TDI',
     engines: ['2.0 TDI 4x4 190 / 200 KM', '2.0 TSI 4x4 272 / 280 KM'],
     drives: ['diesel', 'benzyna'], drivetrain: '4x4 / 4Motion', gearbox: 'DSG 7',
     ratings: { comfort: 8, handling: 8, reliability: 8, space: 10, offroad: 6 }, highway: 9, city: 6,
@@ -573,6 +574,7 @@ function fold(s) { return s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').r
 const nf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 const dec = n => n.toFixed(1).replace('.', ',');
 const zl = n => nf(n) + '\u00a0zł';
+const rangeKm = v => Math.round(v.tank / v.fuel * 10) * 10; // zasięg do opróżnienia zbiornika przy typowym spalaniu
 const priceText = v => `${nf(v.priceMin)} – ${nf(v.priceMax)}${v.priceOpen ? '+' : ''}\u00a0zł`;
 function plural(n) {
   if (n === 1) return 'model';
@@ -793,7 +795,7 @@ function openDetails(id) {
         <section><h3 class="font-bold mb-2">Wady</h3><ul class="grid gap-2 text-sm">${li(v.cons, '−', 'text-deal')}</ul></section>
       </div>
       <section><h3 class="font-bold mb-2">Dane techniczne</h3><dl class="grid md:grid-cols-2 gap-x-8">
-        ${row('Długość', nf(v.length) + ' mm')}${row('Rozstaw osi', nf(v.wheelbase) + ' mm')}${row('Wysokość', nf(v.height) + ' mm')}${row('Prześwit', v.clearanceText)}${row('Bagażnik', v.bootText)}${row('Liczba miejsc', v.seats)}${row('Napęd', v.drivetrain)}${row('Skrzynia', v.gearbox)}${row('Moc / 0–100 km/h', `${v.power} KM / ok. ${dec(v.accel)} s`)}${row('Spalanie', v.fuelText + ' na 100 km')}
+        ${row('Długość', nf(v.length) + ' mm')}${row('Rozstaw osi', nf(v.wheelbase) + ' mm')}${row('Wysokość', nf(v.height) + ' mm')}${row('Prześwit', v.clearanceText)}${row('Bagażnik', v.bootText)}${row('Liczba miejsc', v.seats)}${row('Napęd', v.drivetrain)}${row('Skrzynia', v.gearbox)}${row('Moc / 0–100 km/h', `${v.power} KM / ok. ${dec(v.accel)} s`)}${row('Spalanie', v.fuelText + ' na 100 km')}${row('Zbiornik paliwa', v.tankText)}${row('Zasięg na pełnym zbiorniku', `ok. ${nf(rangeKm(v))} km (${v.tankFor}, przy ${dec(v.fuel)} l/100 km)`)}
       </dl><p class="mt-4 text-sm text-muted">Dostępne silniki</p><ul class="mt-2 flex flex-wrap gap-2">${v.engines.map(e => `<li class="rounded-md bg-sunk px-2.5 py-1 text-sm">${e}</li>`).join('')}</ul></section>
     </div>`;
   openDialog($('details'));
@@ -816,6 +818,8 @@ const ROWS = [
   { l: 'Moc', hint: 'polecana wersja', g: v => v.power, f: v => v.power + ' KM', best: 'max' },
   { l: '0–100 km/h', g: v => v.accel, f: v => dec(v.accel) + ' s', best: 'min' },
   { l: 'Spalanie na 100 km', hint: 'typowe, mieszane', g: v => v.fuel, f: v => dec(v.fuel) + ' l', best: 'min' },
+  { l: 'Zbiornik paliwa', g: v => v.tank, f: v => v.tank + ' l', best: 'max' },
+  { l: 'Zasięg na pełnym zbiorniku', hint: 'z typowego spalania', g: rangeKm, f: v => 'ok. ' + nf(rangeKm(v)) + ' km', best: 'max' },
   { l: 'Rodzaje napędu', f: v => v.drives.map(d => DRIVES[d]).join(', ') },
   { l: 'Napęd osi', f: v => v.drivetrain }, { l: 'Skrzynia', f: v => v.gearbox },
   { l: 'Polecany silnik', f: v => v.recEngine }, { l: 'Polecana wersja', f: v => v.recTrim }
