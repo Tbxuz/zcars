@@ -64,6 +64,13 @@
     .chip[aria-pressed="true"], .chip:has(input:checked) { @apply border-accent bg-accent text-onaccent; }
     .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
     .field { @apply w-full rounded-lg border border-line bg-panel px-3 min-h-11 text-base sm:text-sm; }
+    .shots { scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .shots::-webkit-scrollbar { display: none; }
+    .shots > figure { scroll-snap-align: start; scroll-snap-stop: always; }
+    .shot-nav { @apply absolute top-1/2 -translate-y-1/2 grid place-items-center size-11 rounded-full bg-panel/90 text-ink text-2xl leading-none pb-1 shadow hover:text-accent; }
+    .shot-thumb { @apply overflow-hidden rounded-md border-2 border-transparent opacity-70 hover:opacity-100; }
+    .shot-thumb[aria-current="true"] { @apply border-accent opacity-100; }
+    .shot-open { @apply block w-full overflow-hidden cursor-pointer; }
   }
 </style>
 </head>
@@ -75,7 +82,7 @@
     <button id="theme" type="button" class="btn-line shrink-0" aria-pressed="false">Tryb ciemny</button>
   </div>
   <h1 class="wide mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-4xl">Porównywarka <span class="whitespace-nowrap">SUV-ów</span> i Kombi CC/XC</h1>
-  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">21 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Sylwetki na kartach są schematyczne i narysowane w jednej skali.</p>
+  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">21 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
 </header>
 
 <main class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -142,6 +149,7 @@
   <div class="border-t border-line pt-6 grid gap-3 max-w-3xl">
     <p>Ceny to widełki ofertowe, a nie transakcyjne. Pozycje oznaczone „szacunek” nie mają pełnego pokrycia w ofertach. Rabaty bywają uzależnione od finansowania lub zakupu na firmę.</p>
     <p>Dane techniczne są orientacyjne i dotyczą najczęściej polecanej wersji. Przed zakupem sprawdź je w cenniku producenta. Oceny w skali 1–10 są redakcyjne, a ocena ogólna to średnia pięciu ocen cząstkowych.</p>
+    <p>Zdjęcia są materiałami prasowymi producentów i pozostają ich własnością. Autora i źródło podajemy pod galerią każdego auta. Pokazany egzemplarz może różnić się rocznikiem, wersją i wyposażeniem od ofert na rynku.</p>
   </div>
 </footer>
 
@@ -173,7 +181,7 @@ const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURICompo
    highway / city: przydatność w trasie i niski koszt w mieście – używane przez kreator. */
 const VEHICLES = [
   {
-    id: 'terramar', name: 'Cupra Terramar', gen: 'I generacja, od 2024', category: 'compact', body: 'suv', boxy: false,
+    id: 'terramar', name: 'Cupra Terramar', gen: 'I generacja, od 2024', category: 'compact', body: 'suv',
     priceMin: 144900, priceMax: 204900, condition: 'Demo i nowy 2026', estimated: false,
     length: 4519, wheelbase: 2681, height: 1584, boot: 508, bootText: '508 l (przesuwana kanapa; PHEV mniej)', clearance: 180, clearanceText: 'ok. 180 mm',
     seats: '5', power: 265, accel: 5.9, fuel: 8.4, fuelText: '6,0–6,5 l (1.5 eTSI), ok. 8,4 l (VZ 265 KM)',
@@ -189,7 +197,7 @@ const VEHICLES = [
     links: { official: 'https://www.cupraofficial.pl/modele-cupra', otomoto: OTO + 'cupra/terramar', youtube: YT('Cupra Terramar recenzja test PL') }
   },
   {
-    id: 'tiguan', name: 'VW Tiguan', gen: 'III generacja, od 2024', category: 'compact', body: 'suv', boxy: false,
+    id: 'tiguan', name: 'VW Tiguan', gen: 'III generacja, od 2024', category: 'compact', body: 'suv',
     priceMin: 119900, priceMax: 215000, condition: 'Nowy 2026', estimated: true,
     length: 4539, wheelbase: 2676, height: 1660, boot: 652, bootText: '652–1650 l', clearance: 190, clearanceText: 'ok. 190 mm',
     seats: '5', power: 150, accel: 9.1, fuel: 6.2, fuelText: '6,0–6,4 l (1.5 eTSI), 5,3–6,0 l (TDI), 7,5–8,2 l (TSI 4Motion)',
@@ -204,7 +212,7 @@ const VEHICLES = [
     links: { official: 'https://www.volkswagen.pl/pl/modele/tiguan.html', otomoto: OTO + 'volkswagen/tiguan/od-2024', youtube: YT('Volkswagen Tiguan 2024 recenzja test PL') }
   },
   {
-    id: 'kuga', name: 'Ford Kuga 2.5 FHEV', gen: 'III generacja po liftingu', category: 'compact', body: 'suv', boxy: false,
+    id: 'kuga', name: 'Ford Kuga 2.5 FHEV', gen: 'III generacja po liftingu', category: 'compact', body: 'suv',
     priceMin: 148400, priceMax: 186500, condition: 'Nowy 2026', estimated: false,
     length: 4604, wheelbase: 2711, height: 1681, boot: 412, bootText: 'ok. 412 l (więcej po przesunięciu kanapy)', clearance: 185, clearanceText: 'ok. 185 mm',
     seats: '5', power: 180, accel: 9.1, fuel: 5.4, fuelText: '5,3–5,8 l, w mieście często ok. 5 l',
@@ -219,7 +227,7 @@ const VEHICLES = [
     links: { official: 'https://www.ford.pl/', otomoto: OTO + 'ford/kuga/od-2024', youtube: YT('Ford Kuga 2.5 FHEV recenzja test PL') }
   },
   {
-    id: 'glb', name: 'Mercedes GLB', gen: 'X247, 2019–2025', category: 'compact', body: 'suv', boxy: true,
+    id: 'glb', name: 'Mercedes GLB', gen: 'X247, 2019–2025', category: 'compact', body: 'suv',
     priceMin: 119900, priceMax: 224500, condition: 'Używany i nowy', estimated: false,
     length: 4634, wheelbase: 2829, height: 1659, boot: 570, bootText: '570–1805 l (5 miejsc)', clearance: 200, clearanceText: 'ok. 200 mm',
     seats: '5 lub 7', power: 190, accel: 7.6, fuel: 6.0, fuelText: '5,6–6,2 l (220d), 7,5–8,2 l (benzyna)',
@@ -234,7 +242,7 @@ const VEHICLES = [
     links: { official: 'https://www.mercedes-benz.pl/passengercars/models/suv/glb/overview.html', otomoto: OTO + 'mercedes-benz/glb-klasa', youtube: YT('Mercedes GLB recenzja test PL') }
   },
   {
-    id: 'xc60', name: 'Volvo XC60', gen: 'II generacja, lifting 2025', category: 'mid', body: 'suv', boxy: false,
+    id: 'xc60', name: 'Volvo XC60', gen: 'II generacja, lifting 2025', category: 'mid', body: 'suv',
     priceMin: 253500, priceMax: 339400, condition: 'Nowy 2026', estimated: false,
     length: 4708, wheelbase: 2865, height: 1658, boot: 483, bootText: '483 l (T8: 468 l)', clearance: 210, clearanceText: 'ok. 210 mm',
     seats: '5', power: 250, accel: 6.9, fuel: 7.8, fuelText: '7,5–8,2 l (B5), T8 po rozładowaniu ok. 8 l',
@@ -250,7 +258,7 @@ const VEHICLES = [
     links: { official: 'https://www.volvocars.com/pl/', otomoto: OTO + 'volvo/xc-60/od-2025', youtube: YT('Volvo XC60 recenzja test PL') }
   },
   {
-    id: 'x3', name: 'BMW X3', gen: 'G01 LCI, 2022–2024', category: 'mid', body: 'suv', boxy: false,
+    id: 'x3', name: 'BMW X3', gen: 'G01 LCI, 2022–2024', category: 'mid', body: 'suv',
     priceMin: 179900, priceMax: 199000, condition: 'Używany', estimated: false, priceOpen: true,
     length: 4708, wheelbase: 2864, height: 1676, boot: 550, bootText: '550–1600 l', clearance: 204, clearanceText: '204 mm',
     seats: '5', power: 245, accel: 6.6, fuel: 7.9, fuelText: '7,6–8,5 l (30i), 5,9–6,5 l (20d)',
@@ -265,7 +273,7 @@ const VEHICLES = [
     links: { official: 'https://www.bmw.pl/', otomoto: OTO + 'bmw/x3/od-2022?search%5Bfilter_float_year%3Ato%5D=2024', youtube: YT('BMW X3 G01 LCI recenzja test PL') }
   },
   {
-    id: 'q5', name: 'Audi Q5', gen: 'FY po liftingu, 2021–2024', category: 'mid', body: 'suv', boxy: false,
+    id: 'q5', name: 'Audi Q5', gen: 'FY po liftingu, 2021–2024', category: 'mid', body: 'suv',
     priceMin: 130000, priceMax: 178000, condition: 'Używany', estimated: false,
     length: 4682, wheelbase: 2819, height: 1662, boot: 520, bootText: '520–1520 l', clearance: 200, clearanceText: 'ok. 200 mm, więcej z pneumatyką',
     seats: '5', power: 265, accel: 6.1, fuel: 8.0, fuelText: '7,8–8,6 l (45 TFSI), 6,0–6,6 l (40 TDI)',
@@ -280,7 +288,7 @@ const VEHICLES = [
     links: { official: 'https://www.audi.pl/pl/', otomoto: OTO + 'audi/q5/od-2021?search%5Bfilter_float_year%3Ato%5D=2024', youtube: YT('Audi Q5 FY lift recenzja test PL') }
   },
   {
-    id: 'cx60', name: 'Mazda CX-60', gen: '3.3 e-Skyactiv D AWD', category: 'mid', body: 'suv', boxy: false,
+    id: 'cx60', name: 'Mazda CX-60', gen: '3.3 e-Skyactiv D AWD', category: 'mid', body: 'suv',
     priceMin: 197900, priceMax: 234900, condition: 'Używany 2025', estimated: false,
     length: 4745, wheelbase: 2870, height: 1680, boot: 570, bootText: '570–1726 l', clearance: 175, clearanceText: 'ok. 175 mm',
     seats: '5', power: 254, accel: 7.4, fuel: 5.9, fuelText: '5,4 l WLTP, realnie 5,5–6,5 l',
@@ -295,7 +303,7 @@ const VEHICLES = [
     links: { official: 'https://www.mazda.pl/modele/mazda-cx-60/', otomoto: OTO + 'mazda/cx-60?search%5Bfilter_enum_fuel_type%5D=diesel', youtube: YT('Mazda CX-60 3.3 diesel recenzja test PL') }
   },
   {
-    id: 'nx', name: 'Lexus NX 350h AWD', gen: 'II generacja, od 2021', category: 'mid', body: 'suv', boxy: false,
+    id: 'nx', name: 'Lexus NX 350h AWD', gen: 'II generacja, od 2021', category: 'mid', body: 'suv',
     priceMin: 219900, priceMax: 249900, condition: 'Nowy / zarejestrowany 2025', estimated: true,
     length: 4660, wheelbase: 2690, height: 1660, boot: 545, bootText: '545 l', clearance: 195, clearanceText: 'ok. 195 mm',
     seats: '5', power: 244, accel: 7.7, fuel: 6.2, fuelText: '5,9–6,5 l, w mieście ok. 5,5 l',
@@ -310,7 +318,7 @@ const VEHICLES = [
     links: { official: 'https://www.lexus-polska.pl/new-cars/nx', otomoto: OTO + 'lexus/nx?search%5Bfilter_float_year%3Afrom%5D=2022&search%5Bfilter_enum_fuel_type%5D=hybrid', youtube: YT('Lexus NX 350h recenzja test PL') }
   },
   {
-    id: 'outlander', name: 'Mitsubishi Outlander PHEV', gen: 'IV generacja', category: 'mid', body: 'suv', boxy: true,
+    id: 'outlander', name: 'Mitsubishi Outlander PHEV', gen: 'IV generacja', category: 'mid', body: 'suv',
     priceMin: 209900, priceMax: 235000, condition: 'Nowy / demo 2026', estimated: false,
     length: 4719, wheelbase: 2704, height: 1750, boot: 498, bootText: '498–1404 l', clearance: 200, clearanceText: 'ok. 200 mm',
     seats: '5', power: 306, accel: 7.9, fuel: 7.2, fuelText: '7,0–7,8 l po rozładowaniu baterii, do 86 km na prądzie (WLTP)',
@@ -325,7 +333,7 @@ const VEHICLES = [
     links: { official: 'https://www.mitsubishi-motors.pl/modele/outlander-phev', otomoto: OTO + 'mitsubishi/outlander?search%5Bfilter_float_year%3Afrom%5D=2025', youtube: YT('Mitsubishi Outlander PHEV 2025 recenzja test PL') }
   },
   {
-    id: 'tayron', name: 'VW Tayron', gen: 'I generacja, od 2025', category: 'mid', body: 'suv', boxy: false,
+    id: 'tayron', name: 'VW Tayron', gen: 'I generacja, od 2025', category: 'mid', body: 'suv',
     priceMin: 153900, priceMax: 212500, condition: 'Nowy 2026', estimated: false,
     length: 4792, wheelbase: 2789, height: 1668, boot: 885, bootText: '885 l (5 miejsc), 850 l (7 miejsc, złożony 3. rząd)', clearance: 190, clearanceText: 'ok. 190 mm',
     seats: '5 lub 7', power: 204, accel: 7.7, fuel: 8.0, fuelText: '6,3–6,8 l (1.5 eTSI), 7,8–8,4 l (2.0 TSI), 5,8–6,4 l (TDI)',
@@ -341,7 +349,7 @@ const VEHICLES = [
     links: { official: 'https://www.volkswagen.pl/pl/modele/tayron.html', otomoto: OTO + 'volkswagen/tayron', youtube: YT('Volkswagen Tayron recenzja test PL') }
   },
   {
-    id: 'santafe', name: 'Hyundai Santa Fe', gen: 'MX5, od 2024', category: 'large', body: 'suv', boxy: true,
+    id: 'santafe', name: 'Hyundai Santa Fe', gen: 'MX5, od 2024', category: 'large', body: 'suv',
     priceMin: 208650, priceMax: 248665, condition: 'Nowy 2026', estimated: false,
     length: 4830, wheelbase: 2815, height: 1720, boot: 711, bootText: '711 l (5 miejsc), 628 l (7 miejsc, złożony 3. rząd)', clearance: 177, clearanceText: '177 mm',
     seats: '5, 6 lub 7', power: 239, accel: 9.2, fuel: 7.2, fuelText: '6,8–7,2 l WLTP (HEV AWD)',
@@ -357,7 +365,7 @@ const VEHICLES = [
     links: { official: 'https://www.hyundai.com/pl/pl/modele/nowy-santa-fe-hybrid.html', otomoto: OTO + 'hyundai/santa-fe/od-2024', youtube: YT('Hyundai Santa Fe 2024 hybryda recenzja test PL') }
   },
   {
-    id: 'gle', name: 'Mercedes GLE', gen: 'W167, od 2019', category: 'large', body: 'suv', boxy: false,
+    id: 'gle', name: 'Mercedes GLE', gen: 'W167, od 2019', category: 'large', body: 'suv',
     priceMin: 219900, priceMax: 465000, condition: 'Używany i nowy', estimated: true,
     length: 4924, wheelbase: 2995, height: 1797, boot: 630, bootText: '630–2055 l', clearance: 200, clearanceText: 'ok. 200 mm, więcej z Airmatic',
     seats: '5 lub 7', power: 330, accel: 5.7, fuel: 7.8, fuelText: '7,0–7,5 l (300d), 7,5–8,3 l (400d / 450d), 9,5–10,5 l (450)',
@@ -372,7 +380,7 @@ const VEHICLES = [
     links: { official: 'https://www.mercedes-benz.pl/passengercars/models/suv/gle/overview.html', otomoto: OTO + 'mercedes-benz/gle-klasa/od-2019', youtube: YT('Mercedes GLE W167 recenzja test PL') }
   },
   {
-    id: 'touareg', name: 'VW Touareg', gen: 'III generacja, od 2018', category: 'large', body: 'suv', boxy: false,
+    id: 'touareg', name: 'VW Touareg', gen: 'III generacja, od 2018', category: 'large', body: 'suv',
     priceMin: 149900, priceMax: 344900, condition: 'Używany 2021–2023', estimated: false,
     length: 4902, wheelbase: 2899, height: 1717, boot: 810, bootText: '810–1800 l', clearance: 215, clearanceText: 'ok. 215 mm, więcej z pneumatyką',
     seats: '5', power: 286, accel: 6.4, fuel: 7.8, fuelText: '7,3–8,3 l (V6 TDI)',
@@ -387,7 +395,7 @@ const VEHICLES = [
     links: { official: 'https://www.volkswagen.pl/pl/modele/touareg.html', otomoto: OTO + 'volkswagen/touareg/od-2021', youtube: YT('Volkswagen Touareg 3.0 TDI recenzja test PL') }
   },
   {
-    id: 'grandcherokee', name: 'Jeep Grand Cherokee', gen: 'WK2 3.6 V6 / WL 4xe', category: 'large', body: 'suv', boxy: true,
+    id: 'grandcherokee', name: 'Jeep Grand Cherokee', gen: 'WK2 3.6 V6 / WL 4xe', category: 'large', body: 'suv',
     priceMin: 96000, priceMax: 299900, condition: 'Używany', estimated: true,
     length: 4828, wheelbase: 2915, height: 1792, boot: 782, bootText: '782 l do dachu (WK2)', clearance: 218, clearanceText: '218 mm, do ok. 270 mm z Quadra-Lift',
     seats: '5', power: 286, accel: 8.3, fuel: 11.5, fuelText: '11–13 l (3.6 V6), 4xe po rozładowaniu ok. 10–11 l',
@@ -402,7 +410,7 @@ const VEHICLES = [
     links: { official: 'https://www.jeep.pl/', otomoto: OTO + 'jeep/grand-cherokee/od-2016', youtube: YT('Jeep Grand Cherokee 3.6 V6 4xe recenzja test PL') }
   },
   {
-    id: 'v90cc', name: 'Volvo V90 Cross Country', gen: '2017–2025', category: 'wagon', body: 'kombi', boxy: false,
+    id: 'v90cc', name: 'Volvo V90 Cross Country', gen: '2017–2025', category: 'wagon', body: 'kombi',
     priceMin: 164900, priceMax: 239900, condition: 'Używany / wyprzedaż', estimated: false,
     length: 4960, wheelbase: 2941, height: 1543, boot: 551, bootText: '551–1517 l', clearance: 210, clearanceText: '210 mm',
     seats: '5', power: 235, accel: 7.5, fuel: 6.5, fuelText: '6,2–7,0 l (diesel), 8,0–9,0 l (B5 / B6)',
@@ -417,7 +425,7 @@ const VEHICLES = [
     links: { official: 'https://www.volvocars.com/pl/', otomoto: OTO + 'volvo/v90-cross-country', youtube: YT('Volvo V90 Cross Country recenzja test PL') }
   },
   {
-    id: 'v60cc', name: 'Volvo V60 Cross Country', gen: 'II generacja, od 2018', category: 'wagon', body: 'kombi', boxy: false,
+    id: 'v60cc', name: 'Volvo V60 Cross Country', gen: 'II generacja, od 2018', category: 'wagon', body: 'kombi',
     priceMin: 99900, priceMax: 189900, condition: 'Używany 2022–2024', estimated: false,
     length: 4787, wheelbase: 2875, height: 1499, boot: 519, bootText: '519–1441 l', clearance: 197, clearanceText: '197 mm',
     seats: '5', power: 250, accel: 6.9, fuel: 7.4, fuelText: '7,2–8,0 l (B5), 5,8–6,4 l (B4 diesel)',
@@ -432,7 +440,7 @@ const VEHICLES = [
     links: { official: 'https://www.volvocars.com/pl/v/cars/v60-cross-country/shop', otomoto: OTO + 'volvo/v60-cross-country', youtube: YT('Volvo V60 Cross Country recenzja test PL') }
   },
   {
-    id: 'allroad', name: 'Audi A6 Allroad', gen: 'C8, 2019–2025', category: 'wagon', body: 'kombi', boxy: false,
+    id: 'allroad', name: 'Audi A6 Allroad', gen: 'C8, 2019–2025', category: 'wagon', body: 'kombi',
     priceMin: 169999, priceMax: 299900, condition: 'Używany 2021–2023', estimated: false,
     length: 4951, wheelbase: 2925, height: 1497, boot: 565, bootText: '565–1680 l', clearance: 184, clearanceText: '139–184 mm (pneumatyka)',
     seats: '5', power: 286, accel: 5.9, fuel: 7.0, fuelText: '6,6–7,5 l (V6 TDI), 8,5–9,5 l (55 TFSI)',
@@ -447,7 +455,7 @@ const VEHICLES = [
     links: { official: 'https://www.audi.pl/pl/modele/a6/a6-allroad/', otomoto: OTO + 'audi/a6-allroad/od-2019', youtube: YT('Audi A6 Allroad C8 recenzja test PL') }
   },
   {
-    id: 'allterrain', name: 'Mercedes Klasy E All-Terrain', gen: 'S213 i S214', category: 'wagon', body: 'kombi', boxy: false,
+    id: 'allterrain', name: 'Mercedes Klasy E All-Terrain', gen: 'S213 i S214', category: 'wagon', body: 'kombi',
     priceMin: 139900, priceMax: 325500, condition: 'Używany i nowy', estimated: false,
     length: 4947, wheelbase: 2939, height: 1497, boot: 640, bootText: '640–1820 l (S213), 615 l (S214)', clearance: 156, clearanceText: 'ok. 121–156 mm (S213, pneumatyka)',
     seats: '5', power: 194, accel: 8.0, fuel: 6.3, fuelText: '5,8–6,5 l (220d), 6,5–7,3 l (300d / 400d / 450d)',
@@ -462,7 +470,7 @@ const VEHICLES = [
     links: { official: 'https://www.mercedes-benz.pl/passengercars/models.html', otomoto: OTO + 'mercedes-benz/e-klasa/od-2017/q-all-terrain', youtube: YT('Mercedes E All-Terrain recenzja test PL') }
   },
   {
-    id: 'outback', name: 'Subaru Outback', gen: 'VI generacja, 2.5i CVT', category: 'wagon', body: 'kombi', boxy: false,
+    id: 'outback', name: 'Subaru Outback', gen: 'VI generacja, 2.5i CVT', category: 'wagon', body: 'kombi',
     priceMin: 149000, priceMax: 212900, condition: 'Używany 2022–2024', estimated: false,
     length: 4870, wheelbase: 2745, height: 1675, boot: 561, bootText: '561–1822 l', clearance: 213, clearanceText: '213 mm',
     seats: '5', power: 169, accel: 10.2, fuel: 8.6, fuelText: '8,0–9,0 l',
@@ -477,7 +485,7 @@ const VEHICLES = [
     links: { official: 'https://www.subaru.pl/', otomoto: OTO + 'subaru/outback/od-2022', youtube: YT('Subaru Outback 2.5i recenzja test PL') }
   },
   {
-    id: 'superb', name: 'Skoda Superb Scout / VW Passat Alltrack', gen: 'Superb III i Passat B8', category: 'wagon', body: 'kombi', boxy: false,
+    id: 'superb', name: 'Skoda Superb Scout / VW Passat Alltrack', gen: 'Superb III i Passat B8', category: 'wagon', body: 'kombi',
     priceMin: 105000, priceMax: 159900, condition: 'Używany 2020–2022', estimated: false,
     length: 4862, wheelbase: 2836, height: 1492, boot: 660, bootText: '660–1950 l (Superb), 639 l (Passat)', clearance: 164, clearanceText: 'ok. 164 mm (Superb), ok. 174 mm (Passat)',
     seats: '5', power: 200, accel: 7.6, fuel: 6.2, fuelText: '5,8–6,6 l (TDI), 8,5–9,5 l (TSI)',
@@ -533,23 +541,6 @@ function plural(n) {
 
 const state = { q: '', cat: 'all', drive: 'all', sort: 'overall', view: 'cards', ids: null, compare: [], wiz: { budget: 220000, prios: ['space'], body: 'any' } };
 
-/* ---------- Sylwetka w skali: 1 jednostka = 1 cm ---------- */
-function carSvg(v) {
-  const L = v.length / 10, W = v.wheelbase / 10, H = v.height / 10, base = 22, G = 186, R = 36, A = 41;
-  const wagon = v.body === 'kombi', y = h => (G - h).toFixed(1);
-  const fa = (L - W) * .45, ra = fa + W;
-  const hood = wagon ? 74 : 86, belt = wagon ? 97 : 110;
-  const a0 = fa + (wagon ? 54 : 46), a1 = a0 + (wagon ? 74 : 62);
-  const roof = L - (v.boxy ? 30 : wagon ? 62 : 52), tail = L - (v.boxy ? 7 : 12);
-  const chord = Math.sqrt(A * A - (R - base) ** 2);
-  const body = `M5 ${y(base + 6)} Q0 ${y(hood - 22)} 9 ${y(hood)} Q${a0 * .45} ${y(belt - 3)} ${a0} ${y(belt)} L${a1} ${y(H - 5)} Q${a1 + 45} ${y(H + 1)} ${a1 + 100} ${y(H)} L${roof} ${y(H - (v.boxy ? 3 : 9))} Q${roof + 10} ${y(H - 10)} ${tail} ${y(belt)} Q${L} ${y(belt - 12)} ${L} ${y(58)} L${L - 5} ${y(base + 6)} L${ra + chord} ${y(base)} A${A} ${A} 0 1 0 ${ra - chord} ${y(base)} L${fa + chord} ${y(base)} A${A} ${A} 0 1 0 ${fa - chord} ${y(base)} Z`;
-  const wt = H - 13, mid = (a1 + roof) / 2 - 6;
-  const g1 = `M${a0 + 20} ${y(belt + 2)} L${a1 + 7} ${y(wt)} L${mid} ${y(wt + 2)} L${mid} ${y(belt + 2)} Z`;
-  const g2 = `M${mid + 7} ${y(belt + 2)} L${mid + 7} ${y(wt + 2)} L${roof - 8} ${y(wt - (v.boxy ? 0 : 6))} L${tail - (v.boxy ? 16 : 26)} ${y(belt + 2)} Z`;
-  const wheel = x => `<circle cx="${x}" cy="${G - R}" r="${R}" fill="var(--ink)"/><circle cx="${x}" cy="${G - R}" r="23" fill="var(--panel)"/><circle cx="${x}" cy="${G - R}" r="6" fill="var(--ink)"/>`;
-  return `<svg viewBox="-6 0 510 208" class="w-full h-auto block" aria-hidden="true"><g><path d="${body}" fill="var(--accent)"/><path d="${g1}${g2}" fill="var(--accent-soft)"/>${wheel(fa)}${wheel(ra)}</g><path d="M0 ${G}H498" stroke="var(--line)" stroke-width="1.5"/><path d="M0 200H${L}M0 194v12M${L} 194v12" stroke="var(--muted)" stroke-width="1.5" fill="none"/></svg>`;
-}
-
 /* ---------- Fragmenty ---------- */
 const ext = (url, label, cls, title) => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}" aria-label="${title}">${label}</a>`;
 function linkBar(v) {
@@ -566,6 +557,69 @@ const spec = (l, val) => `<div class="min-w-0"><dt class="text-xs text-muted">${
 const cmpBox = v => `<label class="inline-flex items-center gap-2 min-h-11 text-sm font-medium"><input type="checkbox" class="size-5 accent-(--accent)" data-compare="${v.id}" ${state.compare.includes(v.id) ? 'checked' : ''} aria-label="Porównaj: ${v.name}"><span>Porównaj</span></label>`;
 const estTag = v => v.estimated ? ' <span class="text-xs font-medium text-deal whitespace-nowrap">szacunek</span>' : '';
 
+/* ---------- Zdjęcia ----------
+   Pliki: img/<id>/<ujęcie>.webp, miniatura: img/<id>/thumb.webp. labels nadpisuje domyślny podpis. */
+const VIEWS = { main: 'Przód z boku', side: 'Bok', front: 'Przód', rear: 'Tył', dash: 'Deska rozdzielcza', seats: 'Fotele przednie', back: 'Tylna kanapa', boot: 'Bagażnik' };
+const PHOTOS = {
+  terramar: { by: 'SEAT/CUPRA', from: 'https://www.seat-cupra-mediacenter.com/', views: 'main side front rear dash seats' },
+  tiguan: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/images/albums/tiguan-edition-20-7236', views: 'main side front rear dash seats', labels: { front: 'Przód, wersja R-Line' } },
+  kuga: { by: 'Ford', from: 'https://www.mynewsdesk.com/fi/oy-ford-ab/pressreleases/esittelyssae-uusi-ford-kuga-taeydellinen-paketti-uutta-muotoilua-teknologioita-ja-mukavuutta-3297572', views: 'main front rear dash seats boot', labels: { boot: 'Otwarty bagażnik' } },
+  glb: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash back boot', labels: { back: 'Drugi i trzeci rząd siedzeń', boot: 'Bagażnik po złożeniu siedzeń' } },
+  xc60: { by: 'Volvo Cars', from: 'https://www.mynewsdesk.com/dk/volvo-car-denmark/pressreleases/volvo-xc60-bliver-nu-mere-intelligent-end-nogensinde-foer-3084270', views: 'main side rear dash', labels: { main: 'Przód, rocznik 2022', dash: 'Konsola środkowa' } },
+  x3: { by: 'BMW Group', from: 'https://newsroom.bmwgroup.com/emea/en-ie/the-new-bmw-x3-and-the-new-bmw-x4-en-ie/', views: 'main side front rear dash back' },
+  q5: { by: 'AUDI AG', from: 'https://www.audi.com/en/images/album/audi-q5-tfsi-e-until-2025-1837', views: 'main side front rear dash' },
+  cx60: { by: 'Mazda', from: 'https://www.mazda.pl/modele/mazda-cx-60/', views: 'main side front rear dash back boot', labels: { back: 'Tylna kanapa (detal)', boot: 'Otwarty bagażnik' } },
+  nx: { by: 'Lexus / Toyota', from: 'https://global.toyota/en/album/images/35290949/', views: 'main side front rear dash back boot' },
+  outlander: { by: 'Mitsubishi Motors', from: 'https://press.mitsubishi.pl/', views: 'main side front rear dash', labels: { dash: 'Kierownica i deska rozdzielcza' } },
+  tayron: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/tayron-18711', views: 'main side front rear dash back' },
+  santafe: { by: 'Hyundai Motor', from: 'https://www.hyundai.news/', views: 'main front rear dash back boot', labels: { main: 'Bok' } },
+  gle: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash back boot', labels: { boot: 'Bagażnik, wersja po liftingu' } },
+  touareg: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/touareg-3627', views: 'main side front rear dash' },
+  grandcherokee: { by: 'Stellantis', from: 'https://media.stellantisnorthamerica.com/image-gallery.do?method=view&imageGalleryId=1488', views: 'main side front rear dash back', labels: { main: 'Przód, generacja WL' } },
+  v90cc: { by: 'Volvo Cars', from: 'https://www.mynewsdesk.com/dk/volvo-car-denmark/pressreleases/volvo-cars-introducerer-opdaterede-s90-og-v90-modeller-og-milde-hybriddrivliner-paa-tvaers-af-hele-modelprogrammet-2974912', views: 'main side front rear', labels: { main: 'Tył z boku' } },
+  v60cc: { by: 'Volvo Cars', from: 'https://www.mynewsdesk.com/dk/volvo-car-denmark/pressreleases/ota-opdateringer-kommer-nu-til-alle-nye-volvo-modeller-3174177', views: 'main side dash boot', labels: { side: 'Bok i tył', boot: 'Bagażnik zwykłego V60' } },
+  allroad: { by: 'AUDI AG', from: 'https://www.audi.com/en/images/album/audi-a6-allroad-quattro-until-2025-1449', views: 'main side front rear dash' },
+  allterrain: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash boot', labels: { main: 'Przód z boku, generacja S214', boot: 'Otwarty bagażnik' } },
+  outback: { by: 'Subaru', from: 'https://www.mynewsdesk.com/se/subaru/pressreleases/pionjaer-i-sjaette-generation-3088018', views: 'main side rear dash back boot', labels: { back: 'Przekrój kabiny z tylną kanapą' } },
+  superb: { by: 'Škoda Auto', from: 'https://www.skoda-storyboard.com/', views: 'main side front rear dash back boot', labels: { main: 'Przód z boku, Superb Scout', back: 'Tylna kanapa (wersja liftback)' } }
+};
+const photosOf = v => PHOTOS[v.id].views.split(' ').map(k => ({ src: `img/${v.id}/${k}.webp`, label: (PHOTOS[v.id].labels || {})[k] || VIEWS[k], key: k }));
+const thumb = v => `<img src="img/${v.id}/thumb.webp" width="640" height="427" loading="lazy" decoding="async" alt="${v.name}" class="block w-full aspect-3/2 object-cover bg-sunk">`;
+function carousel(v) {
+  const ps = photosOf(v), gaps = { side: 'bok', rear: 'tył', dash: 'deska rozdzielcza', back: 'tylna kanapa', boot: 'bagażnik' };
+  if (v.id === 'v60cc') delete gaps.rear; // ujęcie boczne pokazuje też tył
+  if (v.id === 'santafe') delete gaps.side; // zdjęcie główne jest z boku
+  const missing = Object.keys(gaps).filter(k => !ps.some(p => p.key === k)).map(k => gaps[k]);
+  return `<section aria-roledescription="karuzela" aria-label="Zdjęcia: ${v.name}" class="min-w-0">
+    <div class="relative overflow-hidden rounded-xl bg-sunk">
+      <div id="shots" class="shots flex overflow-x-auto" tabindex="0" role="group" aria-label="Przewijana galeria">${ps.map((p, i) => `<figure class="w-full shrink-0"><img src="${p.src}" width="1200" height="800" ${i ? 'loading="lazy"' : ''} decoding="async" alt="${v.name}: ${p.label}" class="block w-full aspect-3/2 object-cover"></figure>`).join('')}</div>
+      <button type="button" class="shot-nav left-2" data-act="shotPrev" aria-label="Poprzednie zdjęcie">‹</button>
+      <button type="button" class="shot-nav right-2" data-act="shotNext" aria-label="Następne zdjęcie">›</button>
+    </div>
+    <p id="shotCap" class="num mt-2 flex justify-between gap-3 text-sm font-medium" aria-live="polite"></p>
+    <div id="shotThumbs" class="mt-2 grid grid-cols-8 gap-1.5">${ps.map((p, i) => `<button type="button" data-shot="${i}" aria-label="Zdjęcie ${i + 1}: ${p.label}" class="shot-thumb"><img src="${p.src}" alt="" loading="lazy" decoding="async" class="block w-full aspect-square object-cover"></button>`).join('')}</div>
+    <p class="mt-2 text-xs text-muted">Fot. ${ext(PHOTOS[v.id].from, PHOTOS[v.id].by, 'underline underline-offset-2 hover:text-accent', `Źródło zdjęć: ${PHOTOS[v.id].by} (nowa karta)`)}.${missing.length ? ` Nie znaleziono oficjalnych zdjęć: ${missing.join(', ')}.` : ''}</p>
+  </section>`;
+}
+function bindCarousel(v) {
+  const box = $('shots'), ps = photosOf(v);
+  let shown = -1;
+  const paint = () => {
+    const i = Math.min(ps.length - 1, Math.max(0, Math.round(box.scrollLeft / (box.clientWidth || 1))));
+    if (i === shown) return;
+    shown = i;
+    $('shotCap').innerHTML = `<span>${ps[i].label}</span><span class="text-muted">${i + 1} / ${ps.length}</span>`;
+    document.querySelectorAll('[data-shot]').forEach((b, n) => b.setAttribute('aria-current', n === i));
+  };
+  box.addEventListener('scroll', paint, { passive: true });
+  paint();
+}
+function goShot(i) {
+  const box = $('shots'), n = box.children.length;
+  box.scrollTo({ left: ((i + n) % n) * box.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+const shotIndex = () => Math.round($('shots').scrollLeft / $('shots').clientWidth);
+
 /* ---------- Lista ---------- */
 const SORTS = {
   overall: (a, b) => b.overall - a.overall, reliability: (a, b) => b.ratings.reliability - a.ratings.reliability || b.overall - a.overall,
@@ -579,9 +633,9 @@ function visible() {
 }
 function cardHtml(v, i) {
   return `<article class="card-in flex flex-col rounded-2xl border border-line bg-panel overflow-hidden" style="animation-delay:${Math.min(i, 8) * 30}ms">
+    <button type="button" data-details="${v.id}" tabindex="-1" aria-hidden="true" class="shot-open">${thumb(v)}</button>
     <div class="px-5 pt-4">
       <div class="flex justify-between gap-3 text-sm"><span class="font-semibold text-accent">${CATS[v.category]}</span><span class="text-muted text-right">${v.condition}</span></div>
-      <div class="mt-3">${carSvg(v)}</div>
       <h3 class="wide mt-3 text-lg font-bold leading-snug text-balance">${v.name}</h3>
       <p class="text-sm text-muted">${v.gen}</p>
       <p class="num mt-3 text-xl font-bold">${priceText(v)}${estTag(v)}</p>
@@ -621,7 +675,7 @@ function renderList() {
 /* ---------- Hity wyprzedaży ---------- */
 function renderDeals() {
   $('dealList').innerHTML = ['santafe', 'tayron', 'xc60', 'terramar'].map(byId).map(v => `<button type="button" data-details="${v.id}" class="flex flex-col text-left rounded-xl bg-panel p-4 border border-transparent hover:border-deal transition-colors">
-    <span class="font-bold">${v.name}</span><span class="text-sm text-muted">${v.deal.version}</span>
+    <span class="block w-full overflow-hidden rounded-lg mb-3">${thumb(v)}</span><span class="font-bold">${v.name}</span><span class="text-sm text-muted">${v.deal.version}</span>
     <span class="mt-auto pt-3 flex flex-wrap items-baseline gap-x-3"><span class="num text-xl font-bold">${v.deal.prefix}${zl(v.deal.price)}</span><span class="num text-sm font-semibold text-deal">${v.deal.save}</span></span></button>`).join('');
 }
 
@@ -637,7 +691,7 @@ function wizardMatches() {
 function renderWizard() {
   const w = state.wiz, all = wizardMatches(), top = all.slice(0, 3);
   $('wizOut').innerHTML = top.length ? top.map(({ v, score }, i) => `<li><button type="button" data-details="${v.id}" class="w-full grid grid-cols-[4.5rem_1fr_auto] sm:grid-cols-[8rem_1fr_auto] items-center gap-3 sm:gap-4 rounded-xl border ${i ? 'border-line' : 'border-accent bg-asoft'} p-3 text-left hover:border-accent transition-colors">
-      <span>${carSvg(v)}</span>
+      <span class="overflow-hidden rounded-lg">${thumb(v)}</span>
       <span class="min-w-0"><span class="block font-bold leading-snug">${i + 1}. ${v.name}</span><span class="num block text-sm text-muted">od ${zl(v.priceMin)}, ${w.prios.map(p => PRIOS[p].why(v)).join(', ')}</span></span>
       <span class="num text-right"><span class="block text-xl font-bold">${Math.min(99, Math.round(score * 10))}%</span><span class="block text-xs text-muted">zgodności</span></span></button></li>`).join('')
     : '<li class="rounded-xl bg-sunk p-4 text-sm">Brak aut w tym budżecie. Zwiększ kwotę albo zmień nadwozie.</li>';
@@ -668,8 +722,8 @@ function openDetails(id) {
       <div><h2 id="dTitle" class="wide text-xl sm:text-2xl font-bold leading-tight">${v.name}</h2><p class="text-sm text-muted">${CATS[v.category]}, ${v.gen}</p></div>${closeBtn}
     </div>
     <div class="px-5 sm:px-8 py-6 grid gap-8">
-      <div class="grid gap-6 md:grid-cols-2 items-center">
-        <div>${carSvg(v)}</div>
+      <div class="grid gap-6 md:grid-cols-[3fr_2fr] items-start">
+        ${carousel(v)}
         <div><p class="num text-2xl font-bold">${priceText(v)}${estTag(v)}</p><p class="text-sm text-muted">${v.condition}</p><p class="mt-3">${v.desc}</p><div class="mt-2">${cmpBox(v)}</div></div>
       </div>
       <div class="grid gap-3 sm:grid-cols-3">
@@ -692,6 +746,7 @@ function openDetails(id) {
       </dl><p class="mt-4 text-sm text-muted">Dostępne silniki</p><ul class="mt-2 flex flex-wrap gap-2">${v.engines.map(e => `<li class="rounded-md bg-sunk px-2.5 py-1 text-sm">${e}</li>`).join('')}</ul></section>
     </div>`;
   openDialog($('details'));
+  bindCarousel(v);
 }
 
 const ROWS = [
@@ -730,7 +785,7 @@ function openCompare() {
   $('compare').innerHTML = `<div class="flex flex-col max-h-[92dvh]">
     <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-4"><div><h2 id="cTitle" class="wide text-xl font-bold">Porównanie bezpośrednie</h2>${cars.length < 2 ? '<p class="text-sm text-muted">Dodaj drugie auto, aby zobaczyć najlepsze wartości.</p>' : ''}</div>${closeBtn}</div>
     <div class="overflow-auto overscroll-contain" tabindex="0" role="region" aria-label="Tabela porównania"><table class="w-full text-sm border-collapse" style="min-width:${7 + cars.length * 9}rem">
-      <thead><tr><td class="sticky left-0 bg-panel"></td>${cars.map(v => `<th scope="col" class="px-3 sm:px-5 py-4 text-left align-bottom" style="width:${80 / cars.length}%">${carSvg(v)}<button type="button" data-details="${v.id}" class="mt-2 min-h-11 text-left text-base font-bold leading-snug hover:text-accent underline decoration-line underline-offset-4">${v.name}</button></th>`).join('')}</tr></thead>
+      <thead><tr><td class="sticky left-0 bg-panel"></td>${cars.map(v => `<th scope="col" class="px-3 sm:px-5 py-4 text-left align-bottom" style="width:${80 / cars.length}%"><span class="block overflow-hidden rounded-lg">${thumb(v)}</span><button type="button" data-details="${v.id}" class="mt-2 min-h-11 text-left text-base font-bold leading-snug hover:text-accent underline decoration-line underline-offset-4">${v.name}</button></th>`).join('')}</tr></thead>
       <tbody>${body}<tr class="border-t border-line"><th scope="row" class="sticky left-0 bg-panel px-3 sm:px-5 py-3 text-left font-medium text-muted">Oferty</th>${cars.map(v => `<td class="px-3 sm:px-5 py-3">${ext(v.links.otomoto, 'OtoMoto', 'btn-main', `${v.name}: oferty na OtoMoto (nowa karta)`)}</td>`).join('')}</tr></tbody></table></div></div>`;
   openDialog($('compare'));
 }
@@ -773,11 +828,12 @@ const ACTIONS = {
   clear: () => { state.compare = []; syncCompare(); },
   openCompare,
   close: el => el.closest('dialog').close(),
+  shotPrev: () => goShot(shotIndex() - 1), shotNext: () => goShot(shotIndex() + 1),
   clearIds: () => { state.ids = null; renderList(); },
   reset: () => { Object.assign(state, { q: '', cat: 'all', drive: 'all', ids: null }); $('q').value = ''; $('drive').value = 'all'; renderList(); }
 };
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-details],[data-act],[data-cat],[data-view],[data-remove]');
+  const el = e.target.closest('[data-details],[data-act],[data-cat],[data-view],[data-remove],[data-shot]');
   if (!el) return;
   const d = el.dataset;
   if (d.details) openDetails(d.details);
@@ -785,6 +841,7 @@ document.addEventListener('click', e => {
   else if (d.cat) { state.cat = d.cat; renderList(); document.querySelector(`[data-cat="${d.cat}"]`).focus(); }
   else if (d.view) { state.view = d.view; renderList(); }
   else if (d.remove) toggleCompare(d.remove, false);
+  else if (d.shot) goShot(+d.shot);
 });
 document.addEventListener('change', e => { if (e.target.dataset.compare) toggleCompare(e.target.dataset.compare, e.target.checked); });
 $('q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
