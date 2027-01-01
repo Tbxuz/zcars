@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porównywarka SUV-ów i Kombi CC/XC – Polska, 30.12.2026</title>
-<meta name="description" content="24 SUV-y i podniesione kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
+<meta name="description" content="25 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
 <meta name="theme-color" content="#eef0ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5551'/%3E%3Cpath d='M5 20v-4l5-1 4-5h9l4 6v4z' fill='%23fff'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>
@@ -87,7 +87,7 @@
     <button id="theme" type="button" class="btn-line shrink-0" aria-pressed="false">Tryb ciemny</button>
   </div>
   <h1 class="wide mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-4xl">Porównywarka <span class="whitespace-nowrap">SUV-ów</span> i Kombi CC/XC</h1>
-  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">24 modele z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
+  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">25 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
   <div class="mt-5 flex flex-wrap gap-3">
     <button type="button" class="btn-main" data-act="calc">Policz ratę i koszt posiadania</button>
     <button type="button" class="btn-line" data-act="showSaved" id="savedBtn" hidden></button>
@@ -239,6 +239,21 @@ const VEHICLES = [
     recEngine: '2.5 FHEV, FWD do miasta lub AWD w góry', recTrim: 'ST-Line X lub Active X',
     note: 'Titanium FWD jest od ok. 148 400 zł, ST-Line X zwykle za 168–173 tys. zł, a Active X AWD za ok. 186 500 zł.',
     links: { official: 'https://www.ford.pl/', otomoto: OTO + 'ford/kuga/od-2024', youtube: YT('Ford Kuga 2.5 FHEV recenzja test PL') }
+  },
+  {
+    id: 'compass', name: 'Jeep Compass', gen: 'III generacja, od 2025', category: 'compact', body: 'suv',
+    priceMin: 129900, priceMax: 183990, condition: 'Nowy 2026', estimated: false,
+    length: 4552, wheelbase: 2795, height: 1652, boot: 550, bootText: '550–1645 l', clearance: 200, clearanceText: 'do 200 mm (elektryczny 4xe: 210 mm)',
+    seats: '5', power: 145, accel: 10.0, fuel: 6.3, fuelText: '5,6–5,9 l WLTP, w teście na 1200 km 6,3 l', tank: 55, tankText: '55 l', tankFor: '1.2 e-Hybrid',
+    engines: ['1.2 e-Hybrid MHEV 145 KM (FWD)', '1.6 e-Hybrid Plug-in PHEV 225 KM (FWD)', 'Elektryczny 213 KM (FWD)', 'Elektryczny 231 KM (FWD)', 'Elektryczny 4xe 375 KM (AWD)'],
+    drives: ['benzyna', 'phev'], drivetrain: 'Przedni, AWD tylko w elektrycznym 4xe', gearbox: 'e-DCT 6',
+    ratings: { comfort: 8, handling: 7, reliability: 6, space: 8, offroad: 6 }, highway: 6, city: 7,
+    desc: 'Nowa generacja Compassa: duży bagażnik, 20 cm prześwitu i niska cena wejścia, ale wersje spalinowe mają tylko napęd na przód.',
+    pros: ['Nowy od 129 900 zł w promocji', 'Bagażnik 550 l przy długości 4,55 m', 'Prześwit 200 mm', 'Szeroki wybór napędów, także plug-in 225 KM'],
+    cons: ['Spalinowe wersje bez napędu 4x4', 'Podstawowe 145 KM: 10 s do setki', 'Nowy model, trwałość jeszcze nieznana'],
+    recEngine: '1.2 e-Hybrid 145 KM lub Plug-in 225 KM do dojazdów z ładowaniem', recTrim: 'Summit (e-Hybrid), Altitude (Plug-in)',
+    note: 'Cennik z czerwca 2026 r.: e-Hybrid Altitude od 129 900 zł w promocji (katalog 151 000 zł), Plug-in 169 990–183 990 zł (katalog 182 800–197 800 zł). Elektryczny, poza podanymi widełkami, jest od 185 630 zł, a 4xe od 210 700 zł.',
+    links: { official: 'https://www.jeep.pl/', otomoto: OTO + 'jeep/compass/od-2026', youtube: YT('nowy Jeep Compass 2026 e-Hybrid test PL') }
   },
   {
     id: 'zrv', name: 'Honda ZR-V e:HEV', gen: 'I generacja, od 2023', category: 'compact', body: 'suv',
@@ -624,6 +639,7 @@ const PHOTOS = {
   terramar: { by: 'SEAT/CUPRA', from: 'https://www.seat-cupra-mediacenter.com/', views: 'main side front rear dash seats' },
   tiguan: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/images/albums/tiguan-edition-20-7236', views: 'main side front rear dash seats', labels: { front: 'Przód, wersja R-Line' } },
   kuga: { by: 'Ford', from: 'https://www.mynewsdesk.com/fi/oy-ford-ab/pressreleases/esittelyssae-uusi-ford-kuga-taeydellinen-paketti-uutta-muotoilua-teknologioita-ja-mukavuutta-3297572', views: 'main front rear dash seats boot', labels: { boot: 'Otwarty bagażnik' } },
+  compass: { by: 'Jeep / Stellantis', from: 'https://www.mynewsdesk.com/dk/wismogroup/pressreleases/jeep-compass-goer-comeback-i-danmark-nu-som-fuldelektrisk-suv-3473668', views: 'main side front rear dash' },
   zrv: { by: 'Honda', from: 'https://www.honda.pl/cars/new/zr-v-hybrid-suv/overview.html', views: 'main side front dash back boot', labels: { boot: 'Tył i otwarty bagażnik' } },
   glb: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash back boot', labels: { back: 'Drugi i trzeci rząd siedzeń', boot: 'Bagażnik po złożeniu siedzeń' } },
   xc60: { by: 'Volvo Cars', from: 'https://www.mynewsdesk.com/dk/volvo-car-denmark/pressreleases/volvo-xc60-bliver-nu-mere-intelligent-end-nogensinde-foer-3084270', views: 'main side rear dash', labels: { main: 'Przód, rocznik 2022', dash: 'Konsola środkowa' } },

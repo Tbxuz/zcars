@@ -13,6 +13,7 @@ const FIN = {
   terramar: { tag: 'Demo / nowe', a: { price: 202900, label: 'VZ 2.0 TSI 265 KM, 2026', age: 0, drive: 'benzyna', fuel: 8.4, cc: 1984, kind: 'ice' }, b: { price: 132000, label: 'Cupra Formentor 2.0 TSI, 2023', age: 42, fuel: 8.4 } },
   tiguan: { tag: 'Nowe', a: { price: 189000, label: '1.5 eTSI R-Line Plus, 2026', age: 0, drive: 'benzyna', fuel: 6.2, cc: 1498, kind: 'mhev' }, b: { price: 129000, label: 'Tiguan Allspace 2.0 TDI 4Motion, 2022', age: 53, drive: 'diesel', fuel: 6.3, cc: 1968, kind: 'ice' } },
   kuga: { tag: 'Nowe', a: { price: 171000, label: '2.5 FHEV ST-Line X, 2026', age: 0, drive: 'hev', fuel: 5.4, cc: 2488, kind: 'hev' }, b: { price: 125000, label: '2.5 FHEV, 2023', age: 42, fuel: 5.7 } },
+  compass: { tag: 'Nowe', a: { price: 153290, label: '1.2 e-Hybrid Summit, 2026', age: 0, drive: 'benzyna', fuel: 6.3, cc: 1199, kind: 'mhev' }, b: { price: 92000, label: '1.5 e-Hybrid poprzedniej generacji, 2023', age: 42, cc: 1469 } },
   zrv: { tag: 'Nowe', a: { price: 163900, label: 'e:HEV Sport, 2026', age: 0, drive: 'hev', fuel: 5.8, cc: 1993, kind: 'hev' }, b: { price: 134000, label: 'e:HEV Sport, 2023', age: 42 } },
   glb: { tag: 'Prawie nowe', a: { price: 185000, label: '220d 4MATIC, 2025', age: 14, drive: 'diesel', fuel: 6, cc: 1950, kind: 'mhev' }, b: { price: 120000, label: '220d 4MATIC, 2020', age: 76, kind: 'ice' } },
   xc60: { tag: 'Nowe', a: { price: 253900, label: 'B5 AWD Ultra Black Edition, 2026', age: 0, drive: 'benzyna', fuel: 7.8, cc: 1969, kind: 'mhev' }, b: { price: 158000, label: 'B5 AWD, 2023', age: 42 } },
