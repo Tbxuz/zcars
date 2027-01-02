@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porównywarka SUV-ów i Kombi CC/XC – Polska, 30.12.2026</title>
-<meta name="description" content="26 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
+<meta name="description" content="27 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
 <meta name="theme-color" content="#eef0ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5551'/%3E%3Cpath d='M5 20v-4l5-1 4-5h9l4 6v4z' fill='%23fff'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>
@@ -87,7 +87,7 @@
     <button id="theme" type="button" class="btn-line shrink-0" aria-pressed="false">Tryb ciemny</button>
   </div>
   <h1 class="wide mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-4xl">Porównywarka <span class="whitespace-nowrap">SUV-ów</span> i Kombi CC/XC</h1>
-  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">26 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
+  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">27 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
   <div class="mt-5 flex flex-wrap gap-3">
     <button type="button" class="btn-main" data-act="calc">Policz ratę i koszt posiadania</button>
     <button type="button" class="btn-line" data-act="showSaved" id="savedBtn" hidden></button>
@@ -399,13 +399,28 @@ const VEHICLES = [
     engines: ['1.5 eTSI MHEV 150 KM', '2.0 TSI 4Motion 204 / 265 KM', '2.0 TDI 150 KM', '2.0 TDI 4Motion 193 KM', '1.5 eHybrid PHEV 204 / 272 KM'],
     drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Przedni lub 4Motion', gearbox: 'DSG 7 (PHEV: DSG 6)',
     ratings: { comfort: 8, handling: 7, reliability: 7, space: 10, offroad: 7 }, highway: 8, city: 6,
-    desc: 'Następca Tiguana Allspace z największym bagażnikiem wśród średnich SUV-ów i opcją 7 miejsc.',
+    desc: 'Następca Tiguana Allspace z ogromnym bagażnikiem i opcją 7 miejsc.',
     pros: ['Bagażnik 885 l', 'Opcja 7 miejsc od 153 900 zł', 'Pełna gama silników', 'Rabat blisko 60 tys. zł na R-Line Plus'],
     cons: ['Trzeci rząd raczej dla dzieci', '1.5 eTSI słabe przy pełnym obciążeniu', 'Obsługa oparta na ekranie'],
     recEngine: '2.0 TSI 4Motion 204 KM lub 2.0 TDI', recTrim: 'R-Line Plus 4Motion',
     note: '7-osobowy 1.5 eTSI Life Plus jest od 153 900 zł. 2.0 TSI 204 KM 4Motion R-Line Plus kosztuje 212 500 zł zamiast 270 850 zł.',
     deal: { version: '2.0 TSI 204 KM 4Motion R-Line Plus', price: 212500, prefix: '', save: 'katalog 270 850 zł' },
     links: { official: 'https://www.volkswagen.pl/pl/modele/tayron.html', otomoto: OTO + 'volkswagen/tayron', youtube: YT('Volkswagen Tayron recenzja test PL') }
+  },
+  {
+    id: 'kodiaq', name: 'Škoda Kodiaq', gen: 'II generacja, od 2024', category: 'mid', body: 'suv',
+    priceMin: 155250, priceMax: 229700, condition: 'Nowy 2026', estimated: false,
+    length: 4758, wheelbase: 2791, height: 1657, boot: 910, bootText: '910 l (5 miejsc), 845/340 l (wersja 7-osobowa), 745 l (PHEV)', clearance: 187, clearanceText: '187 mm (4x4), 189 mm (przedni napęd)',
+    seats: '5 lub 7', power: 193, accel: 7.8, fuel: 6.7, fuelText: '5,9–6,6 l WLTP, na autostradzie 7–7,8 l (2.0 TDI 193 KM)', tank: 58, tankText: '58 l (4x4), 55 l (przedni napęd), 45 l (PHEV)', tankFor: '2.0 TDI 4x4',
+    engines: ['1.5 TSI MHEV 150 KM (FWD)', '2.0 TSI 4x4 204 / 265 KM (RS)', '2.0 TDI 150 KM (FWD)', '2.0 TDI 4x4 193 KM', '1.5 TSI PHEV 204 / 272 KM (FWD)'],
+    drives: ['benzyna', 'diesel', 'phev'], drivetrain: 'Przedni lub 4x4', gearbox: 'DSG 7 (PHEV: DSG 6)',
+    ratings: { comfort: 8, handling: 7, reliability: 8, space: 10, offroad: 7 }, highway: 9, city: 6,
+    desc: 'Największy bagażnik wśród średnich SUV-ów w zestawieniu, opcja 7 miejsc i oszczędny diesel 4x4.',
+    pros: ['Bagażnik 910 l', 'Mocny i oszczędny 2.0 TDI 4x4', 'Opcja 7 miejsc', 'Wygodne pokrętła Smart Dials'],
+    cons: ['Trzeci rząd raczej dla dzieci', 'Plug-in tylko z przednim napędem i mniejszym bagażnikiem', 'Bogate wersje szybko przekraczają 220 tys. zł'],
+    recEngine: '2.0 TDI 193 KM 4x4', recTrim: 'Selection z pakietami lub Sportline',
+    note: 'Ceny promocyjne z listopada 2026 r. to od 155 250 zł za 1.5 TSI Selection do 229 700 zł za RS. 2.0 TDI 193 KM 4x4 Selection: katalog 214 100 zł, w promocji 199 100 zł. Nowe Sportline z tym silnikiem są w ogłoszeniach od ok. 225 tys. zł.',
+    links: { official: 'https://www.skoda-auto.pl/', otomoto: OTO + 'skoda/kodiaq/od-2024', youtube: YT('Skoda Kodiaq 2.0 TDI 193 KM 4x4 test PL') }
   },
   {
     id: 'p5008', name: 'Peugeot 5008', gen: 'III generacja, od 2024', category: 'mid', body: 'suv',
@@ -665,6 +680,7 @@ const PHOTOS = {
   crv: { by: 'Honda', from: 'https://www.honda.pl/cars/new/cr-v-hybrid-suv-2026/overview.html', views: 'main side front rear dash seats boot', labels: { side: 'Bok, wersja PHEV', rear: 'Tył, wersja PHEV', boot: 'Wnętrze bagażnika' } },
   outlander: { by: 'Mitsubishi Motors', from: 'https://press.mitsubishi.pl/', views: 'main side front rear dash', labels: { dash: 'Kierownica i deska rozdzielcza' } },
   tayron: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/tayron-18711', views: 'main side front rear dash back' },
+  kodiaq: { by: 'Škoda Auto', from: 'https://www.skoda-storyboard.com/en/press-kits/skoda-kodiaq-press-kit/', views: 'main side front rear dash seats back boot' },
   p5008: { by: 'Peugeot / Stellantis', from: 'https://www.mynewsdesk.com/se/wismo/pressreleases/nya-peugeot-e-5008-eldriven-sjusitsig-och-med-klassledande-rymlighet-3311820', views: 'main side front rear dash back boot', labels: { main: 'Przód z boku, wersja E-5008', front: 'Przód (detal)', back: 'Drugi i trzeci rząd siedzeń', boot: 'Bagażnik po złożeniu siedzeń' } },
   santafe: { by: 'Hyundai Motor', from: 'https://www.hyundai.news/', views: 'main front rear dash back boot', labels: { main: 'Bok' } },
   gle: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash back boot', labels: { boot: 'Bagażnik, wersja po liftingu' } },
