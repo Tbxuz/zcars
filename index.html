@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porównywarka SUV-ów i Kombi CC/XC – Polska, 30.12.2026</title>
-<meta name="description" content="25 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
+<meta name="description" content="26 SUV-ów i podniesionych kombi na polskim rynku: ceny, wymiary, oceny, kalkulator raty i TCO, kreator wyboru i porównanie bok w bok. Stan na 30.12.2026.">
 <meta name="theme-color" content="#eef0ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5551'/%3E%3Cpath d='M5 20v-4l5-1 4-5h9l4 6v4z' fill='%23fff'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%230f5551' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
 <script>
@@ -87,7 +87,7 @@
     <button id="theme" type="button" class="btn-line shrink-0" aria-pressed="false">Tryb ciemny</button>
   </div>
   <h1 class="wide mt-5 text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-4xl">Porównywarka <span class="whitespace-nowrap">SUV-ów</span> i Kombi CC/XC</h1>
-  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">25 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
+  <p class="mt-3 max-w-2xl text-base sm:text-lg text-muted">26 modeli z polskiego rynku, od kompaktowych SUV-ów po podniesione kombi klasy wyższej. Zdjęcia pochodzą od producentów, a pełną galerię znajdziesz w szczegółach każdego auta.</p>
   <div class="mt-5 flex flex-wrap gap-3">
     <button type="button" class="btn-main" data-act="calc">Policz ratę i koszt posiadania</button>
     <button type="button" class="btn-line" data-act="showSaved" id="savedBtn" hidden></button>
@@ -408,6 +408,21 @@ const VEHICLES = [
     links: { official: 'https://www.volkswagen.pl/pl/modele/tayron.html', otomoto: OTO + 'volkswagen/tayron', youtube: YT('Volkswagen Tayron recenzja test PL') }
   },
   {
+    id: 'p5008', name: 'Peugeot 5008', gen: 'III generacja, od 2024', category: 'mid', body: 'suv',
+    priceMin: 140890, priceMax: 236100, condition: 'Nowy 2025–2026', estimated: false,
+    length: 4791, wheelbase: 2901, height: 1694, boot: 748, bootText: '748 l (5 miejsc), 259 l (7 miejsc), do 1815 l', clearance: 194, clearanceText: '194 mm (Hybrid), 209 mm (Plug-in)',
+    seats: '7', power: 145, accel: 11.3, fuel: 7.1, fuelText: '5,6–5,8 l WLTP, w teście 7,1 l (wersja 136 KM)', tank: 55, tankText: '55 l (Hybrid)', tankFor: '1.2 Hybrid',
+    engines: ['1.2 Hybrid MHEV 145 KM (wcześniej 136 KM)', '1.6 Plug-in PHEV 225 KM (wcześniej 195 KM)', 'Elektryczny E-5008, do 325 KM (AWD)'],
+    drives: ['benzyna', 'phev'], drivetrain: 'Przedni, AWD tylko w elektrycznym', gearbox: 'e-DCS6 (PHEV: e-DCS7)',
+    ratings: { comfort: 8, handling: 7, reliability: 6, space: 9, offroad: 5 }, highway: 6, city: 7,
+    desc: 'Rodzinny SUV z 7 miejscami w standardzie i dużym bagażnikiem. Podstawowa hybryda jest oszczędna, ale powolna.',
+    pros: ['7 miejsc w standardzie', 'Bagażnik 748 l przy 5 miejscach', 'Efektowna, dobrze wykończona kabina', 'Duże rabaty na auta z placu'],
+    cons: ['1.2 Hybrid: ok. 11 s do setki', 'Spalinowe wersje bez napędu 4x4', 'Mała kierownica i zegary i-Cockpit nie każdemu pasują'],
+    recEngine: '1.2 Hybrid 145 KM do spokojnej jazdy, Plug-in 225 KM przy ładowaniu w domu', recTrim: 'GT lub GT Plus',
+    note: 'Cennik z października 2026 r.: Hybrid 145 za 176 900–201 750 zł, Plug-in 225 za 209 450–236 100 zł. Nowe auta z placu są w ogłoszeniach od ok. 141 tys. zł, część cen wymaga finansowania u dealera. Elektryczny E-5008, poza widełkami, jest od 222 950 zł.',
+    links: { official: 'https://www.peugeot.pl/', otomoto: OTO + 'peugeot/5008/od-2025', youtube: YT('nowy Peugeot 5008 Hybrid test PL') }
+  },
+  {
     id: 'santafe', name: 'Hyundai Santa Fe', gen: 'MX5, od 2024', category: 'large', body: 'suv',
     priceMin: 208650, priceMax: 248665, condition: 'Nowy 2026', estimated: false,
     length: 4830, wheelbase: 2815, height: 1720, boot: 711, bootText: '711 l (5 miejsc), 628 l (7 miejsc, złożony 3. rząd)', clearance: 177, clearanceText: '177 mm',
@@ -650,6 +665,7 @@ const PHOTOS = {
   crv: { by: 'Honda', from: 'https://www.honda.pl/cars/new/cr-v-hybrid-suv-2026/overview.html', views: 'main side front rear dash seats boot', labels: { side: 'Bok, wersja PHEV', rear: 'Tył, wersja PHEV', boot: 'Wnętrze bagażnika' } },
   outlander: { by: 'Mitsubishi Motors', from: 'https://press.mitsubishi.pl/', views: 'main side front rear dash', labels: { dash: 'Kierownica i deska rozdzielcza' } },
   tayron: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/tayron-18711', views: 'main side front rear dash back' },
+  p5008: { by: 'Peugeot / Stellantis', from: 'https://www.mynewsdesk.com/se/wismo/pressreleases/nya-peugeot-e-5008-eldriven-sjusitsig-och-med-klassledande-rymlighet-3311820', views: 'main side front rear dash back boot', labels: { main: 'Przód z boku, wersja E-5008', front: 'Przód (detal)', back: 'Drugi i trzeci rząd siedzeń', boot: 'Bagażnik po złożeniu siedzeń' } },
   santafe: { by: 'Hyundai Motor', from: 'https://www.hyundai.news/', views: 'main front rear dash back boot', labels: { main: 'Bok' } },
   gle: { by: 'Mercedes-Benz', from: 'https://media.mercedes-benz.com/', views: 'main side front rear dash back boot', labels: { boot: 'Bagażnik, wersja po liftingu' } },
   touareg: { by: 'Volkswagen AG', from: 'https://www.volkswagen-newsroom.com/en/touareg-3627', views: 'main side front rear dash' },
